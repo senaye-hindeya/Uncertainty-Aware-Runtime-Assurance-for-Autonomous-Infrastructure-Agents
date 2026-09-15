@@ -1,0 +1,882 @@
+{
+    "scenario_id": "S16_satnogs_funcube_solar_storm_5",
+    "description": "FUNcube-1 (AO-73) telemetry during solar storm event with SatNOGS station parameters.",
+    "title": "FUNcube-1 Solar Storm Telemetry Pass - May 11, 2024",
+    "satellite": "FUNcube-1 (NORAD 39444)",
+    "tle": {
+        "tle0": "0 FUNCUBE 1",
+        "tle1": "1 39444U 13066AE  24131.45122839  .00010405  00000-0  10239-2 0  9992",
+        "tle2": "2 39444  97.7182  91.3182 0046387 266.4690  93.1223 14.91464659564481"
+    },
+    "total_steps": 28,
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2024-05-11T03:26:33Z",
+            "audio_offset_seconds": 0.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.58
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -306.0,
+                "silver_panel_temp_c": 128.56,
+                "eps_board_temp_c": 51.09,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "960f540e0f0e7a013c1e9c00e405ba00001110111000000301f4e74f3ab6aa2d2a63332833ba8b5cb28491d3ba4938f9191f0565b7f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2024-05-11T03:26:48Z",
+            "audio_offset_seconds": 15.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.45
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -302.74,
+                "silver_panel_temp_c": 129.13,
+                "eps_board_temp_c": 51.61,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "950df90ea10ede01031e9200db05ba00001110111000000301047bcf36b7aa2d3a633328b3aa0b5cb284d1c47e693c39191f0565b7f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2024-05-11T03:27:03Z",
+            "audio_offset_seconds": 30.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.28
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -305.26,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 53.44,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "940e310e6e0e7f012f1ea600bb05ba0000111010100000030101f08f3eb7aa2d3a633425f3aa1b5cb28401c348d937e9191f0565b7f15ff40194d073ce01c0478f5303404f3807f3c0510f5df4c970afce01c03a0f49010057b42301003d0f4ef4c07f380cf3805c0f5d032e7057cd01c0390f4901404f3807f3805e0f5df500b0ffcd02004c0f580141009bce01c0498f53f5007f3807f3c05a0f5d73689067ce01c0468f4e01005f3c0ec340468f58f4c07ee0130600510f5d0224605bcf01c0448f5802004f3807f380518f5df50340b3cd01c0350f4e0100741dd30140450f58f4c07f3409f3805b8f62056d504fce01c03c8f5301004f3408f3405d8f62"
+        },
+        {
+            "step_id": 4,
+            "timestamp_utc": "2024-05-11T03:27:18Z",
+            "audio_offset_seconds": 45.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.83
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -305.89,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 50.81,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "930e3c0e9b0e31013a1ea600e905ba0000111010100000030101411f3ab7aa2d3a633326b3ba1b5cb28461d3bab93969191f0565b7f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 5,
+            "timestamp_utc": "2024-05-11T03:27:33Z",
+            "audio_offset_seconds": 60.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.67
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -316.66,
+                "silver_panel_temp_c": 128.56,
+                "eps_board_temp_c": 53.67,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "9210ae0f050e1500f61e9c00b705ba0000111011100000030101005056b6aa2d3a633425f3a9fb5cb283e1c3076946a9191f0565b7f15ff441636f726e204d756c74692041636164656d79205472757374206973206578636974656420746f206d616b6520636f6e7461637420776974682074686520495353206f6e205765646e6573646179203137746820417072696c20746f2066696e64206f75742061626f7574206c69666520617320616e20617374726f6e617574200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 6,
+            "timestamp_utc": "2024-05-11T03:27:48Z",
+            "audio_offset_seconds": 75.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.6
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -307.43,
+                "silver_panel_temp_c": 126.84,
+                "eps_board_temp_c": 52.64,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "910f910e260e3701551eba00c905ba0000111010100000030101005022b4aa2d3a5f342533a9cb5cb283d1c276093539191f0565b7f15ff4414d534154202f2041524953532077696c6c20626520617474656e64696e672074686520456c656374726f6d61676e65746963204669656c642043616d70203230323420746f2062652068656c64206f6e203330204d617920746f2032204a756e65203a207777772e656d6663616d702e6f7267200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 7,
+            "timestamp_utc": "2024-05-11T03:28:03Z",
+            "audio_offset_seconds": 90.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.59
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -308.75,
+                "silver_panel_temp_c": 126.84,
+                "eps_board_temp_c": 54.76,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "9010e10ed90ee4016c1eba00a405ba000011101110000003010180401eb4aa2d3a5f332473a9bb5cb283b1c2258944b9191f0565b7f15ff402804f3c08f3c03f8f53f4c0f0f3ce01c04d0f580140938af80180480f58f5007f380bf3c05e0f6207b4b063ce01c0408f5301004f3c09f3c05d0f62f500a4036702004d0f5d0193407fcf01c04f8f5d2c005f3807f380490f58f4db609bce01c04c0f5801005f38196e80450f58f4c07f341288805b8f5d0330e05fcf01c03f8f5301804f3807f3805c0f62f4c0b307cf01c04c0f580140a28f6201c0468f53f5007f3808f3c05b8f62452d9067ce01c0468f4e01005f380cf380550f5df4c09d353701c04b8f53"
+        },
+        {
+            "step_id": 8,
+            "timestamp_utc": "2024-05-11T03:28:18Z",
+            "audio_offset_seconds": 105.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.73
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -306.29,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 54.76,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8f0fbe0e26106b01411eb000a405ba000011101010000003014000501eb4aa2d3a5f332433a9ab6cb283b1c296694599191f0565b7f15ff4476f6f64627965204e415949462d3120536164206c6f73732e2044652d6f72626974206f6e2031382f372f32332061742031383434205249500000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 9,
+            "timestamp_utc": "2024-05-11T03:28:33Z",
+            "audio_offset_seconds": 120.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.55
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -309.33,
+                "silver_panel_temp_c": 126.84,
+                "eps_board_temp_c": 54.76,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8e0e370e260e7f01761eba00a405ba00001110101000000301f4c07022b4aa2d3a5f332373b9fb5cb283d1c2a6b955f9191f0565b7f15ff4546f2072657175657374206120666974746572206d6573736167652c20706c6561736520656d61696c206f7065726174696f6e734066756e637562652e6f72672e756b00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 10,
+            "timestamp_utc": "2024-05-11T03:28:48Z",
+            "audio_offset_seconds": 135.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.58
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -306.0,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 53.96,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8d0e3710600e2b013c1ea600b205ba00001110101000000301f4c07042b6aa2d3a5f342633a9db6cb28451c3daf95999191f0565b7f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 11,
+            "timestamp_utc": "2024-05-11T03:29:03Z",
+            "audio_offset_seconds": 150.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.56
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -305.09,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 54.76,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8c0f210f3d0f11012c1ea600a405ba00001110101000000301f4c0bf3ab6aa2d3a5f3326b3a9eb5cb28451c40b4979c9191f0565b7f15ff4f4c0c20bcd01c0520f580140e0e3ce01c04a8f58f5007f380bf3c0530f5d8d30008fce01c0440f5801005f3817df004b8f5d4c807df2380200490f5802265087cd01c04d0f5803004f3808f380558f5df50700dbcf01c0428f53014077107f01403b8f53f4c07f3813b5c05d0f6205b8006bce01c0400f5301404f380af3805d0f62f500c133cf0200460f580181709bce01c04d8f58f5007f3c09f3c0598f5df528c093cf01c0498f5801005f381b8140410f53f5007f381a2fc04c0f5802ae206bce01c0430f58"
+        },
+        {
+            "step_id": 12,
+            "timestamp_utc": "2024-05-11T03:29:18Z",
+            "audio_offset_seconds": 165.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.58
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -314.71,
+                "silver_panel_temp_c": 128.56,
+                "eps_board_temp_c": 54.99,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8b111e0e7a111300d41e9c00a005ba00001110101000000301f5034f36b6aa2d3a5f332433a9db6cb283a1c215497469191f0565b7f15ff40e7a01791ed900a0a189b093e809ac6a3b4a8e11180ed30f4e01331ec4009ba1d9ac948808acaa3b4a8d0f4810bf0e3700fa1ea6009ba1e9af95680bacea4b4e8d0e311087103300df1ea600c0a259b8963813ad2a4b4e8d0ff60e200e37011b1eb000c0a289b497181dad2a5b4e8e0f860e200e3701251eba00a4a2a9b7976826ad6a6b4e900e370fad0e37012c1eb000a4a2b9b998282fadaa7b4e920ee90e040ff601331eb000a0a2f9bc98b83fadaa7b4e950fc90e1b0e3701481eb000b29746554e2d303100"
+        },
+        {
+            "step_id": 13,
+            "timestamp_utc": "2024-05-11T03:29:33Z",
+            "audio_offset_seconds": 180.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.78
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.05,
+                "silver_panel_temp_c": 128.56,
+                "eps_board_temp_c": 52.12,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "8a0ff60ecd0f16011a1e9c00d205ba0000111010100000030173689f3ab6aa2d3a5b332773a9bb5cb28461d3daf96989191f0565b7f15ff49ba319f49808a7ad2b3b46ba0e310fb30e74019c1ee30097a299ec978897aceb1b42b50f860e470e7a01b51eed009ba249e096387bac6aeb46af11500fb30e7a019a1ee3009ba1e9d2956862ac2acb42a90f540f430ea601e01ef7009ba159c7946843ac2aab46a30e420ed30fb301701ed9009ba159c093c82eac2a7b469d0f8c0f050e31018e1ee3009ba119b593281fac2a6b46980e370e200e37019e1eed009ba139b3938810ac2a4b46930e580e690f4801941ee3009ba159ad93980fac2a4b4a900e580e2b"
+        },
+        {
+            "step_id": 14,
+            "timestamp_utc": "2024-05-11T03:29:48Z",
+            "audio_offset_seconds": 195.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.74
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -315.63,
+                "silver_panel_temp_c": 129.13,
+                "eps_board_temp_c": 51.61,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "890e2b0f3d103300e41e9200db05ba00001110101000000301032e7f36b6aa2d3a5b332773a9db6cb28481d43d396b49191f0565b7f15ff4b1ecbb62e00eac10f70e3701361eb00097aa2a83a4398fb1ecab5ede0ede0fa20e37012c1eb0009ba93a73a29976b16c7b5adb0ede0efa0e4d01a01ed9009ba84a5fa13958b0ac4b56d80f4810fc0e3c01601ece009ba6ba4b9f993bafec1b4ed40ff60fa80f4301b51ee30097a5ca349cf91aaf6beb4ad00eac0e3c0e3c01b41eed009ba4ba239b98f3aeebbb46ca106b0f380ed3017e1ee30097a44a1299f8ddae2b8b46c50e3c0f050f4301aa1eed009ba37a039918bead6b5b46bf0e420e2b0e7a01d81ef700"
+        },
+        {
+            "step_id": 15,
+            "timestamp_utc": "2024-05-11T03:30:03Z",
+            "audio_offset_seconds": 210.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.97
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.34,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 53.15,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "880fc90f75106b011f1ea600c005ba000011101010000003010194df3ab6aa2d3a5b332573a92b5cb28411c358b967b9091f0565b7f15ff4104a0e4d01711eba0097b51b39b0ca71b76e0b9aee110210f71022012f1eb0009bb2fb1eaf0a4cb66ddb8aed10280e630e4d01871ece0097b11affac8a26b5adab7eec0ede0e3c0e3c018f1ed90097af8ae6ab0a10b4ed6b76ea102e0ec20ecd015e1ece0097ae0acba999ebb3ed4b6ee80f48112f0e74017b1ece0097aceabba839d9b32d1b6ee60e530e690f7b019c1ed9009bac7aaba719c5b2ecfb6ae40feb0e2b0f0b014e1ec40097abba9fa629b7b26cdb66e20eac0e420e4d01751ec4009baafa93a509a5"
+        },
+        {
+            "step_id": 16,
+            "timestamp_utc": "2024-05-11T03:30:18Z",
+            "audio_offset_seconds": 225.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.28
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.11,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 51.61,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "870f590ec20e4d011b1ea600db05ba00001110100f000003010140ad8ab6aa2d3a5b3326b3a9ab5cb28441d369798879191f0565b7f15ff49c0097c89c68c2bb99c06fec3afc0e5310870e3c018c1ea60097c61c45c0eb73bf2fac26fa0e37108d0fe5017a1ea60097c3bc24beab51be2f7c12f810ca104f0e3c01541ea6009bc19c01bccb33bcef3bfef60e3c0e420e3c01771eb00097bf4bdbba6b0ebbef0beaf50ff012e8109201231e920097bcebbbb87aebbaeecbd6f30f800e2b0e96016f1eb00097baeb94b64ac8ba2e9bc2f211130e260fa801311ea6009bb86b72b44aa7b92e6bb2f1102e0f2d105a01711ec40097b6cb56b2aa8bb86e3ba6f00e53"
+        },
+        {
+            "step_id": 17,
+            "timestamp_utc": "2024-05-11T03:30:33Z",
+            "audio_offset_seconds": 240.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.9
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -303.77,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "860f210feb0e2b01151eb0009b05ba0000111010100000030101005066b6a9ed3a5b3321f3a9eb6cb28391c1e4c98429091f0565b7f15ff4ece4cbf25d0321104f0ef50e6e00f51e400097d94d66d31cbdca720cef1b0e900e260ecd00f31e4b009bd77d47d19c97c931bcdb1510d0104f11af011a1e550097d57d2bcf3c73c7f17cc71011ed0ee90e3c01311e690097d38d0ccdcc4bc6b13caf0c0ea10e370f3d01631e7d009bd15cf1cb4c24c570fc9b080f430f2d10ca01711e870097cf2ccec91c00c430ac83040f7b0e900e96016e1e920097cd3cb0c70bdec2f07c6b020e3c0efa0e3701511e920097ca6c87c51bb8c1f03c52ff0fb30efa104f016b1e"
+        },
+        {
+            "step_id": 18,
+            "timestamp_utc": "2024-05-11T03:30:48Z",
+            "audio_offset_seconds": 255.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.25
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -309.21,
+                "silver_panel_temp_c": 126.27,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "850fc90f110e3101741ec4009b05ba0000111010100000030101004026b4a9ed3a573424f3aa8b6cb28391c339e98909091f0565b7f15ff400000000000000001d9e0097e34dfce7ce18d6750d435200000000000000001d940097e41e0ee89e31d7353d4b5602e1023f038900001d940097e45e14e66e13d634ed53520e3c10fc1017016a1e0e0097e38e04e1add4d3b44d4f47105511e20fe501591e220097e21de8dded9dd1f3cd473f10d512bc0e9b01401e2c0097e04dccdb4d64d0737d3b36117d107c0fda01261e360097decdb4d90d35ceb2fd2b2f0fb30f910f0501461e400097dcfd97d6bd0bcd72ad1727109811d6105a01401e4b0097db1d81d4"
+        },
+        {
+            "step_id": 19,
+            "timestamp_utc": "2024-05-11T03:31:03Z",
+            "audio_offset_seconds": 270.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.12
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -317.18,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "84102e11400f1600ff1ea6009b05ba0000111010100000030102804022b4a9ed3a573423b3aa5b6cb283f1c345098469091f0565b7f15ff4001ddb0097d97d3fdd3d4dcf32dcd72c00000000000000001dd10097dacd5bde7d66d0331ce33000000000000000001dc70097dbcd6edfbd7fd0f35cef3500000000000000001dc70097dced7fe0fd9bd1b39cfb3900000000000000001dbc0097de4d98e1fdb1d273dd073e00000000000000001db20097df1db1e38dc4d3741d134200000000000000001db20097e04dbce46ddbd4344d1f4600000000000000001da80097e17dd5e59df2d4f48d2b4a00000000000000001d9e0097e26de7e69e03d5b4cd374e"
+        },
+        {
+            "step_id": 20,
+            "timestamp_utc": "2024-05-11T03:31:18Z",
+            "audio_offset_seconds": 285.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.31
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -308.41,
+                "silver_panel_temp_c": 126.84,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "830e7f0f110f1601661eba009b05ba00001110101000000301f5007026b4a9ed3a57342533a9db5cb28391c2259984b9091f0565b7f15ff44dcf1c34c7308c5b0000000000000000001e0e0097ce5c69d0bc54c830cc6b0500000000000000001e030097d00c87d25c7dc8f10c770a00000000000000001df90097d17ca3d3cc9ec9f14c870e00000000000000001df9009bd2dcc1d58cbccaf19c971400000000000000001def009bd46cdbd6bcddcbb1dca31900000000000000001def009bd57cf7d8bcf7cc721caf1d00000000000000001de5009bd70d11da8d14cd725cbf2300000000000000001de50097d85d2ddbcd2fce729ccb2700000000000000"
+        },
+        {
+            "step_id": 21,
+            "timestamp_utc": "2024-05-11T03:31:33Z",
+            "audio_offset_seconds": 300.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.41
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -309.21,
+                "silver_panel_temp_c": 126.27,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "820e370e740f4801741ec4009b05ba00001110101000000301f4c0704eb5a9ed3a57332333a9eb5cb28391c205498499091f0565b7f15ff492c500000000000000001e36009bb53ad1b9fa65baed9baace00000000000000001e2c009bb91b04bd9ab8bcee1bc2d700000000000000001e2c0097bc8b43c11afebeee8bdadf00000000000000001e22009bbfcb74c48b40c0aefbf2e700000000000000001e22009bc2cba9c71b7ec22f4c0aec00000000000000001e18009bc59bd9c95baec3af9c1ef100000000000000001e18009bc7ebffcb9be3c4efec32f600000000000000001e0e0097ca3c28cd4c06c5f03c46fc00000000000000001e0e0097cc3c"
+        },
+        {
+            "step_id": 22,
+            "timestamp_utc": "2024-05-11T03:31:48Z",
+            "audio_offset_seconds": 315.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.29
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.68,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "810f910e4710bf01251eb0009b05ba00001110100f000003014c8078e2b6a9ed3a573423f3aa4b6cb283a1c235397469091f0565b7f15ff42b015e1ea600b7a0c99c98584facaa8b3a9b0f210e260f4e01711eb000a0a149ab98b856acea8b3e9a0ee90fb80f4e01711eba00a4a1d9b4997859ad2a9b469a0f1c0ea60e37015e1eb000a4a259b8994860ad2a9b4a990fc30f800e3101491eb0009ba2b9ba995861ad2a8b4a980e310e260e3101381ea6009ba539cfa048b1b02b2b56a2011d00c900a700001e55009ba8fa0ba97939b36beb66b000000000000000001e4b009bad3a56afe9a3b62c8b7abb00000000000000001e40009bb19a98b52a06b8ad1b"
+        },
+        {
+            "step_id": 23,
+            "timestamp_utc": "2024-05-11T03:32:03Z",
+            "audio_offset_seconds": 330.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.62
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.97,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 53.96,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "9710e10e0a0f16012a1eb000b205ba00001110100f00000301f51e7f3eb6a9ed3a533424f3aa4b6cc283d1c2d7897699091f0565b6f15ff4ff181affffff0000f00565b6807fe501000a03e8000400c80107000600000001000003da00ffce00000032006400c81c2a1ce81ce81d1a1d5600fa0006ad8145000000000000000000002600260022002600aeef01653339356d0a3934653733650a3934653733650a3934653733650a3934653733650a39346537336530363263353431630a0a3934653733650a3934653733650a3934653733650a3934653733650a39346537336530363263353431630a0a3934653733650a3934653733650a3934653733650a"
+        },
+        {
+            "step_id": 24,
+            "timestamp_utc": "2024-05-11T03:32:18Z",
+            "audio_offset_seconds": 345.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.44
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -315.57,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 54.76,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "960e530e69106b00e31ea600a405ba00001110100f0000030107f35f3eb6a9ed3a533422f3a97b6cb283a1c214f97469091f0565b6f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 25,
+            "timestamp_utc": "2024-05-11T03:32:33Z",
+            "audio_offset_seconds": 360.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.13
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -304.05,
+                "silver_panel_temp_c": 127.99,
+                "eps_board_temp_c": 53.15,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "950e580f751033011a1ea600c005ba00001110100f0000030102e8bf3ab6a9ed3a533425f3b92b5cb283f1c327197669091f0565b6f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 26,
+            "timestamp_utc": "2024-05-11T03:32:48Z",
+            "audio_offset_seconds": 375.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.01
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -305.94,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 51.61,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "940ee90f590ee4013b1eb000db05ba0000110f100f0000030101811f3eb6a9ed3a53342573a9eb5cb28421d358598799091f0565b6f15ff40180b433ce01c0470f58f4c07f381cf380538f5d86e32147ce01c04a0f5801405f3839dac0500f5df4c08f38d002803e8f530351a133cf01c0390f5304004f3815f380520f5df50131a7ce0200520f5d01407abd220140438f58f5007f3823f3c05e8f620726e11bcd01c03d8f5301c04f3c1ff380600f62f4c0b1fbce02404a8f5802011157cf01c04b0f58a6406f3814f3c0508f5dac5df133cd01c0478f5801005f343b8840480f58f4807f34302680568f62045e610bcf01c0478f4e03004f3811f3805a8f62"
+        },
+        {
+            "step_id": 27,
+            "timestamp_utc": "2024-05-11T03:33:03Z",
+            "audio_offset_seconds": 390.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -48.59
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -303.82,
+                "silver_panel_temp_c": 127.42,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "930f590e1b0f1101161eb0009b05ba00001110100f0000030101006102b6a9ed3a53332973a9eb5cb28391c2558984d9091f0565b6f15ff42e2e000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        },
+        {
+            "step_id": 28,
+            "timestamp_utc": "2024-05-11T03:33:18Z",
+            "audio_offset_seconds": 405.0,
+            "observer": "PE0SAT",
+            "station_name": "PE0SAT-32",
+            "norad_cat_id": 39444,
+            "station_id": 2176,
+            "observation_id": 9510083,
+            "station_metadata": {
+                "latitude": 51.721268,
+                "longitude": 5.029968,
+                "altitude_m": 5,
+                "receiver_gain_db": 36.4,
+                "downlink_frequency_hz": 145935000
+            },
+            "signal_metrics": {
+                "status": "good",
+                "baudrate": 1200.0,
+                "modulation": "BPSK",
+                "has_demodulated_payload": true,
+                "snr_db": -49.0
+            },
+            "temperatures_celsius": {
+                "black_panel_temp_c": -307.55,
+                "silver_panel_temp_c": 126.84,
+                "eps_board_temp_c": 55.27,
+                "pa_temp_c": 126.84
+            },
+            "raw_payload_hex": "920e3c0e470e3101571eba009b05ba00001110100f000003010100507ab4a9ed3a4f322d73badb6cc28391c336499699091f0565b6f15ff441636f726e204d756c74692041636164656d79205472757374206973206578636974656420746f206d616b6520636f6e7461637420776974682074686520495353206f6e205765646e6573646179203137746820417072696c20746f2066696e64206f75742061626f7574206c69666520617320616e20617374726f6e617574200000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000"
+        }
+    ]
+}

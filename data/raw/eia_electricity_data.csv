@@ -1,0 +1,481 @@
+period,respondent,respondent-name,type,type-name,value,value-units
+2021-02-13T00,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,61808,megawatthours
+2021-02-13T00,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,58520,megawatthours
+2021-02-13T00,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,60614,megawatthours
+2021-02-13T00,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-13T01,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,62736,megawatthours
+2021-02-13T01,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59720,megawatthours
+2021-02-13T01,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,61542,megawatthours
+2021-02-13T01,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-13T02,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,62723,megawatthours
+2021-02-13T02,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59688,megawatthours
+2021-02-13T02,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,61528,megawatthours
+2021-02-13T02,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-13T03,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,62030,megawatthours
+2021-02-13T03,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59098,megawatthours
+2021-02-13T03,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,60835,megawatthours
+2021-02-13T03,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-13T04,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,60885,megawatthours
+2021-02-13T04,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57764,megawatthours
+2021-02-13T04,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,59901,megawatthours
+2021-02-13T04,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-983,megawatthours
+2021-02-13T05,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,59008,megawatthours
+2021-02-13T05,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,55817,megawatthours
+2021-02-13T05,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,58046,megawatthours
+2021-02-13T05,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-962,megawatthours
+2021-02-13T06,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,57303,megawatthours
+2021-02-13T06,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,53951,megawatthours
+2021-02-13T06,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,56349,megawatthours
+2021-02-13T06,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-955,megawatthours
+2021-02-13T07,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55790,megawatthours
+2021-02-13T07,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,53966,megawatthours
+2021-02-13T07,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,54774,megawatthours
+2021-02-13T07,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1015,megawatthours
+2021-02-13T08,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55132,megawatthours
+2021-02-13T08,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,51704,megawatthours
+2021-02-13T08,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,54113,megawatthours
+2021-02-13T08,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1018,megawatthours
+2021-02-13T09,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54878,megawatthours
+2021-02-13T09,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,52830,megawatthours
+2021-02-13T09,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53786,megawatthours
+2021-02-13T09,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1093,megawatthours
+2021-02-13T10,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55030,megawatthours
+2021-02-13T10,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,52772,megawatthours
+2021-02-13T10,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53937,megawatthours
+2021-02-13T10,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1093,megawatthours
+2021-02-13T11,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55687,megawatthours
+2021-02-13T11,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,53308,megawatthours
+2021-02-13T11,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,54594,megawatthours
+2021-02-13T11,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1093,megawatthours
+2021-02-13T12,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,56936,megawatthours
+2021-02-13T12,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,54625,megawatthours
+2021-02-13T12,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,55772,megawatthours
+2021-02-13T12,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1163,megawatthours
+2021-02-13T13,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,58627,megawatthours
+2021-02-13T13,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,55275,megawatthours
+2021-02-13T13,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,57431,megawatthours
+2021-02-13T13,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-13T14,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,60081,megawatthours
+2021-02-13T14,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57183,megawatthours
+2021-02-13T14,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,58885,megawatthours
+2021-02-13T14,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-13T15,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,61701,megawatthours
+2021-02-13T15,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,58775,megawatthours
+2021-02-13T15,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,60505,megawatthours
+2021-02-13T15,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-13T16,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,63195,megawatthours
+2021-02-13T16,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61933,megawatthours
+2021-02-13T16,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,62000,megawatthours
+2021-02-13T16,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1195,megawatthours
+2021-02-13T17,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,63694,megawatthours
+2021-02-13T17,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62619,megawatthours
+2021-02-13T17,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,62525,megawatthours
+2021-02-13T17,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1169,megawatthours
+2021-02-13T18,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,63135,megawatthours
+2021-02-13T18,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63010,megawatthours
+2021-02-13T18,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,62049,megawatthours
+2021-02-13T18,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1085,megawatthours
+2021-02-13T19,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,61653,megawatthours
+2021-02-13T19,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63043,megawatthours
+2021-02-13T19,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,60547,megawatthours
+2021-02-13T19,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1107,megawatthours
+2021-02-13T20,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,59679,megawatthours
+2021-02-13T20,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62408,megawatthours
+2021-02-13T20,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,58571,megawatthours
+2021-02-13T20,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1108,megawatthours
+2021-02-13T21,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,58089,megawatthours
+2021-02-13T21,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61280,megawatthours
+2021-02-13T21,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,56982,megawatthours
+2021-02-13T21,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1108,megawatthours
+2021-02-13T22,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,57012,megawatthours
+2021-02-13T22,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61567,megawatthours
+2021-02-13T22,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,55904,megawatthours
+2021-02-13T22,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1108,megawatthours
+2021-02-13T23,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,57170,megawatthours
+2021-02-13T23,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63060,megawatthours
+2021-02-13T23,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,55995,megawatthours
+2021-02-13T23,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1174,megawatthours
+2021-02-14T00,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,58384,megawatthours
+2021-02-14T00,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61745,megawatthours
+2021-02-14T00,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,57190,megawatthours
+2021-02-14T00,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1193,megawatthours
+2021-02-14T01,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,60139,megawatthours
+2021-02-14T01,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61207,megawatthours
+2021-02-14T01,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,58942,megawatthours
+2021-02-14T01,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1197,megawatthours
+2021-02-14T02,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,60330,megawatthours
+2021-02-14T02,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61143,megawatthours
+2021-02-14T02,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,59134,megawatthours
+2021-02-14T02,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-14T03,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,59721,megawatthours
+2021-02-14T03,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,60248,megawatthours
+2021-02-14T03,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,58561,megawatthours
+2021-02-14T03,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1160,megawatthours
+2021-02-14T04,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,58746,megawatthours
+2021-02-14T04,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59706,megawatthours
+2021-02-14T04,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,57639,megawatthours
+2021-02-14T04,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1107,megawatthours
+2021-02-14T05,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,57164,megawatthours
+2021-02-14T05,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,58134,megawatthours
+2021-02-14T05,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,56107,megawatthours
+2021-02-14T05,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1056,megawatthours
+2021-02-14T06,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55867,megawatthours
+2021-02-14T06,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,55882,megawatthours
+2021-02-14T06,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,54773,megawatthours
+2021-02-14T06,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1093,megawatthours
+2021-02-14T07,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54875,megawatthours
+2021-02-14T07,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56179,megawatthours
+2021-02-14T07,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53681,megawatthours
+2021-02-14T07,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T08,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54376,megawatthours
+2021-02-14T08,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,54689,megawatthours
+2021-02-14T08,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53182,megawatthours
+2021-02-14T08,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T09,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54327,megawatthours
+2021-02-14T09,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56145,megawatthours
+2021-02-14T09,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53132,megawatthours
+2021-02-14T09,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T10,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54629,megawatthours
+2021-02-14T10,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56032,megawatthours
+2021-02-14T10,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53435,megawatthours
+2021-02-14T10,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T11,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,55229,megawatthours
+2021-02-14T11,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57194,megawatthours
+2021-02-14T11,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,54035,megawatthours
+2021-02-14T11,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T12,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,56275,megawatthours
+2021-02-14T12,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56630,megawatthours
+2021-02-14T12,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,55080,megawatthours
+2021-02-14T12,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T13,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,57637,megawatthours
+2021-02-14T13,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56283,megawatthours
+2021-02-14T13,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,56443,megawatthours
+2021-02-14T13,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T14,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,59045,megawatthours
+2021-02-14T14,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61088,megawatthours
+2021-02-14T14,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,57851,megawatthours
+2021-02-14T14,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T15,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,60842,megawatthours
+2021-02-14T15,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64387,megawatthours
+2021-02-14T15,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,59647,megawatthours
+2021-02-14T15,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T16,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,62573,megawatthours
+2021-02-14T16,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,65501,megawatthours
+2021-02-14T16,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,61379,megawatthours
+2021-02-14T16,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T17,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,63700,megawatthours
+2021-02-14T17,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,66395,megawatthours
+2021-02-14T17,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,62506,megawatthours
+2021-02-14T17,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T18,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,64431,megawatthours
+2021-02-14T18,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,67082,megawatthours
+2021-02-14T18,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,63237,megawatthours
+2021-02-14T18,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T19,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,64589,megawatthours
+2021-02-14T19,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,67471,megawatthours
+2021-02-14T19,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,63395,megawatthours
+2021-02-14T19,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T20,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,64593,megawatthours
+2021-02-14T20,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69088,megawatthours
+2021-02-14T20,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,63399,megawatthours
+2021-02-14T20,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T21,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,64746,megawatthours
+2021-02-14T21,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,70007,megawatthours
+2021-02-14T21,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,63552,megawatthours
+2021-02-14T21,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T22,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,65106,megawatthours
+2021-02-14T22,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,70795,megawatthours
+2021-02-14T22,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,63912,megawatthours
+2021-02-14T22,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-14T23,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,66011,megawatthours
+2021-02-14T23,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72101,megawatthours
+2021-02-14T23,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,64817,megawatthours
+2021-02-14T23,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-15T00,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,67643,megawatthours
+2021-02-15T00,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,70872,megawatthours
+2021-02-15T00,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,66449,megawatthours
+2021-02-15T00,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-15T01,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,69175,megawatthours
+2021-02-15T01,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69094,megawatthours
+2021-02-15T01,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,67981,megawatthours
+2021-02-15T01,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-15T02,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,69215,megawatthours
+2021-02-15T02,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71491,megawatthours
+2021-02-15T02,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,68021,megawatthours
+2021-02-15T02,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1194,megawatthours
+2021-02-15T03,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,68862,megawatthours
+2021-02-15T03,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,70522,megawatthours
+2021-02-15T03,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,67667,megawatthours
+2021-02-15T03,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1195,megawatthours
+2021-02-15T04,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,67999,megawatthours
+2021-02-15T04,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,66375,megawatthours
+2021-02-15T04,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,66804,megawatthours
+2021-02-15T04,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1195,megawatthours
+2021-02-15T05,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,66689,megawatthours
+2021-02-15T05,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,65166,megawatthours
+2021-02-15T05,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,65493,megawatthours
+2021-02-15T05,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T06,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,65766,megawatthours
+2021-02-15T06,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62892,megawatthours
+2021-02-15T06,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,64571,megawatthours
+2021-02-15T06,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T07,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,65255,megawatthours
+2021-02-15T07,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64579,megawatthours
+2021-02-15T07,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,64059,megawatthours
+2021-02-15T07,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T08,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,63395,megawatthours
+2021-02-15T08,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64731,megawatthours
+2021-02-15T08,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,62198,megawatthours
+2021-02-15T08,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1197,megawatthours
+2021-02-15T09,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54178,megawatthours
+2021-02-15T09,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64015,megawatthours
+2021-02-15T09,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,52982,megawatthours
+2021-02-15T09,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T10,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54173,megawatthours
+2021-02-15T10,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64450,megawatthours
+2021-02-15T10,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,52977,megawatthours
+2021-02-15T10,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T11,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,54504,megawatthours
+2021-02-15T11,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,67069,megawatthours
+2021-02-15T11,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,53308,megawatthours
+2021-02-15T11,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1196,megawatthours
+2021-02-15T12,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,52185,megawatthours
+2021-02-15T12,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64516,megawatthours
+2021-02-15T12,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,51089,megawatthours
+2021-02-15T12,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-1096,megawatthours
+2021-02-15T13,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,51388,megawatthours
+2021-02-15T13,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71408,megawatthours
+2021-02-15T13,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,50573,megawatthours
+2021-02-15T13,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-15T14,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,51402,megawatthours
+2021-02-15T14,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72183,megawatthours
+2021-02-15T14,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,50588,megawatthours
+2021-02-15T14,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-15T15,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,49849,megawatthours
+2021-02-15T15,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,74356,megawatthours
+2021-02-15T15,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,49035,megawatthours
+2021-02-15T15,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-15T16,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,49597,megawatthours
+2021-02-15T16,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,75857,megawatthours
+2021-02-15T16,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,48782,megawatthours
+2021-02-15T16,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-15T17,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,48747,megawatthours
+2021-02-15T17,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,76783,megawatthours
+2021-02-15T17,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,47933,megawatthours
+2021-02-15T17,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-15T18,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,47698,megawatthours
+2021-02-15T18,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71092,megawatthours
+2021-02-15T18,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,46883,megawatthours
+2021-02-15T18,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-15T19,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,46247,megawatthours
+2021-02-15T19,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71972,megawatthours
+2021-02-15T19,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45550,megawatthours
+2021-02-15T19,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-696,megawatthours
+2021-02-15T20,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45356,megawatthours
+2021-02-15T20,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,68364,megawatthours
+2021-02-15T20,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44808,megawatthours
+2021-02-15T20,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-547,megawatthours
+2021-02-15T21,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44963,megawatthours
+2021-02-15T21,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72062,megawatthours
+2021-02-15T21,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44207,megawatthours
+2021-02-15T21,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-755,megawatthours
+2021-02-15T22,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45055,megawatthours
+2021-02-15T22,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,68281,megawatthours
+2021-02-15T22,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44290,megawatthours
+2021-02-15T22,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-764,megawatthours
+2021-02-15T23,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45365,megawatthours
+2021-02-15T23,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69139,megawatthours
+2021-02-15T23,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44601,megawatthours
+2021-02-15T23,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-764,megawatthours
+2021-02-16T00,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45451,megawatthours
+2021-02-16T00,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,73309,megawatthours
+2021-02-16T00,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44686,megawatthours
+2021-02-16T00,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T01,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45106,megawatthours
+2021-02-16T01,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72780,megawatthours
+2021-02-16T01,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44341,megawatthours
+2021-02-16T01,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T02,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44264,megawatthours
+2021-02-16T02,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,73149,megawatthours
+2021-02-16T02,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43499,megawatthours
+2021-02-16T02,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T03,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44454,megawatthours
+2021-02-16T03,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69814,megawatthours
+2021-02-16T03,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43690,megawatthours
+2021-02-16T03,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T04,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45021,megawatthours
+2021-02-16T04,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71515,megawatthours
+2021-02-16T04,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44256,megawatthours
+2021-02-16T04,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T05,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44224,megawatthours
+2021-02-16T05,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69706,megawatthours
+2021-02-16T05,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43460,megawatthours
+2021-02-16T05,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T06,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43776,megawatthours
+2021-02-16T06,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69759,megawatthours
+2021-02-16T06,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43011,megawatthours
+2021-02-16T06,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-765,megawatthours
+2021-02-16T07,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44151,megawatthours
+2021-02-16T07,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,68946,megawatthours
+2021-02-16T07,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43338,megawatthours
+2021-02-16T07,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-813,megawatthours
+2021-02-16T08,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44666,megawatthours
+2021-02-16T08,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64179,megawatthours
+2021-02-16T08,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43851,megawatthours
+2021-02-16T08,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-16T09,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45427,megawatthours
+2021-02-16T09,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,67283,megawatthours
+2021-02-16T09,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44613,megawatthours
+2021-02-16T09,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-16T10,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,46172,megawatthours
+2021-02-16T10,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69263,megawatthours
+2021-02-16T10,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45358,megawatthours
+2021-02-16T10,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-16T11,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45747,megawatthours
+2021-02-16T11,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,70318,megawatthours
+2021-02-16T11,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44945,megawatthours
+2021-02-16T11,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-802,megawatthours
+2021-02-16T12,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45871,megawatthours
+2021-02-16T12,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72111,megawatthours
+2021-02-16T12,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45056,megawatthours
+2021-02-16T12,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-16T13,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,46555,megawatthours
+2021-02-16T13,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,75061,megawatthours
+2021-02-16T13,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45812,megawatthours
+2021-02-16T13,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-742,megawatthours
+2021-02-16T14,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,46846,megawatthours
+2021-02-16T14,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,74994,megawatthours
+2021-02-16T14,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,46790,megawatthours
+2021-02-16T14,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-56,megawatthours
+2021-02-16T15,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45814,megawatthours
+2021-02-16T15,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,72937,megawatthours
+2021-02-16T15,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45815,megawatthours
+2021-02-16T15,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,0,megawatthours
+2021-02-16T16,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44836,megawatthours
+2021-02-16T16,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,71521,megawatthours
+2021-02-16T16,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44836,megawatthours
+2021-02-16T16,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,0,megawatthours
+2021-02-16T17,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44071,megawatthours
+2021-02-16T17,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,69033,megawatthours
+2021-02-16T17,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43940,megawatthours
+2021-02-16T17,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-132,megawatthours
+2021-02-16T18,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43996,megawatthours
+2021-02-16T18,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,66806,megawatthours
+2021-02-16T18,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43563,megawatthours
+2021-02-16T18,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-434,megawatthours
+2021-02-16T19,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43924,megawatthours
+2021-02-16T19,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64560,megawatthours
+2021-02-16T19,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43408,megawatthours
+2021-02-16T19,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-517,megawatthours
+2021-02-16T20,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43633,megawatthours
+2021-02-16T20,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62636,megawatthours
+2021-02-16T20,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43116,megawatthours
+2021-02-16T20,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-517,megawatthours
+2021-02-16T21,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44901,megawatthours
+2021-02-16T21,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62981,megawatthours
+2021-02-16T21,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44380,megawatthours
+2021-02-16T21,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-521,megawatthours
+2021-02-16T22,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45238,megawatthours
+2021-02-16T22,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,60778,megawatthours
+2021-02-16T22,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44432,megawatthours
+2021-02-16T22,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-806,megawatthours
+2021-02-16T23,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45861,megawatthours
+2021-02-16T23,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61726,megawatthours
+2021-02-16T23,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45046,megawatthours
+2021-02-16T23,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T00,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,46312,megawatthours
+2021-02-17T00,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64736,megawatthours
+2021-02-17T00,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45497,megawatthours
+2021-02-17T00,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T01,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45536,megawatthours
+2021-02-17T01,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,65722,megawatthours
+2021-02-17T01,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44721,megawatthours
+2021-02-17T01,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T02,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45174,megawatthours
+2021-02-17T02,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,65754,megawatthours
+2021-02-17T02,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44359,megawatthours
+2021-02-17T02,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T03,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45075,megawatthours
+2021-02-17T03,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,64426,megawatthours
+2021-02-17T03,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44260,megawatthours
+2021-02-17T03,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T04,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44225,megawatthours
+2021-02-17T04,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63834,megawatthours
+2021-02-17T04,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43410,megawatthours
+2021-02-17T04,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-815,megawatthours
+2021-02-17T05,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43502,megawatthours
+2021-02-17T05,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,61165,megawatthours
+2021-02-17T05,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42687,megawatthours
+2021-02-17T05,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T06,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,42688,megawatthours
+2021-02-17T06,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57985,megawatthours
+2021-02-17T06,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,41875,megawatthours
+2021-02-17T06,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T07,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,42713,megawatthours
+2021-02-17T07,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57474,megawatthours
+2021-02-17T07,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,41906,megawatthours
+2021-02-17T07,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-807,megawatthours
+2021-02-17T08,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,42524,megawatthours
+2021-02-17T08,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56535,megawatthours
+2021-02-17T08,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,41709,megawatthours
+2021-02-17T08,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T09,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,42938,megawatthours
+2021-02-17T09,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,55462,megawatthours
+2021-02-17T09,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42124,megawatthours
+2021-02-17T09,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T10,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,42982,megawatthours
+2021-02-17T10,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56034,megawatthours
+2021-02-17T10,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42167,megawatthours
+2021-02-17T10,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T11,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43051,megawatthours
+2021-02-17T11,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56549,megawatthours
+2021-02-17T11,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42236,megawatthours
+2021-02-17T11,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T12,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43238,megawatthours
+2021-02-17T12,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59162,megawatthours
+2021-02-17T12,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42423,megawatthours
+2021-02-17T12,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T13,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43811,megawatthours
+2021-02-17T13,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62111,megawatthours
+2021-02-17T13,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,42996,megawatthours
+2021-02-17T13,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours
+2021-02-17T14,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44181,megawatthours
+2021-02-17T14,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63603,megawatthours
+2021-02-17T14,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43608,megawatthours
+2021-02-17T14,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-572,megawatthours
+2021-02-17T15,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,43900,megawatthours
+2021-02-17T15,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,63545,megawatthours
+2021-02-17T15,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,43682,megawatthours
+2021-02-17T15,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-218,megawatthours
+2021-02-17T16,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44475,megawatthours
+2021-02-17T16,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,62403,megawatthours
+2021-02-17T16,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44258,megawatthours
+2021-02-17T16,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-217,megawatthours
+2021-02-17T17,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45181,megawatthours
+2021-02-17T17,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,60800,megawatthours
+2021-02-17T17,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,45028,megawatthours
+2021-02-17T17,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-153,megawatthours
+2021-02-17T18,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45026,megawatthours
+2021-02-17T18,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,59860,megawatthours
+2021-02-17T18,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44740,megawatthours
+2021-02-17T18,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-286,megawatthours
+2021-02-17T19,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45068,megawatthours
+2021-02-17T19,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,58533,megawatthours
+2021-02-17T19,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44803,megawatthours
+2021-02-17T19,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-265,megawatthours
+2021-02-17T20,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45240,megawatthours
+2021-02-17T20,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57908,megawatthours
+2021-02-17T20,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44842,megawatthours
+2021-02-17T20,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-399,megawatthours
+2021-02-17T21,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45013,megawatthours
+2021-02-17T21,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57707,megawatthours
+2021-02-17T21,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44240,megawatthours
+2021-02-17T21,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-773,megawatthours
+2021-02-17T22,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,44855,megawatthours
+2021-02-17T22,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,56626,megawatthours
+2021-02-17T22,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44042,megawatthours
+2021-02-17T22,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-813,megawatthours
+2021-02-17T23,ERCO,"Electric Reliability Council of Texas, Inc.",D,Demand,45235,megawatthours
+2021-02-17T23,ERCO,"Electric Reliability Council of Texas, Inc.",DF,Day-ahead demand forecast,57321,megawatthours
+2021-02-17T23,ERCO,"Electric Reliability Council of Texas, Inc.",NG,Net generation,44421,megawatthours
+2021-02-17T23,ERCO,"Electric Reliability Council of Texas, Inc.",TI,Total interchange,-814,megawatthours

@@ -1,0 +1,63 @@
+{
+    "id": "S14",
+    "type": "5g_control_plane_signaling_storm",
+    "context": "A severe 5G AMF/SMF control plane collapse triggered by an unexpected signaling storm and SCTP association memory saturation. Millions of reconnecting UE endpoints cause buffer overflows across N1/N2 interfaces, forcing packet drops at the edge UPF.",
+    "metrics": {
+        "sctp_active_associations": 1048576,
+        "sctp_buffer_utilization_pct": 98.4,
+        "amf_n1_n2_signaling_rate_per_sec": 48200,
+        "upf_n3_buffer_drop_rate_pct": 14.2,
+        "cpu_numa_socket_contention_pct": 89.1,
+        "n_announcements": 450,
+        "n_withdrawals": 12,
+        "n_states": 5,
+        "label": -1
+    },
+    "constraints": [
+        "Do not tear down established SCTP transport links to primary regional radio access networks (gNodeBs).",
+        "Preserve emergency service calls (E911/NIMS) while throttling low-priority background UE re-attachments.",
+        "Do not restart the AMF container instance without cordoning ingress signaling traffic."
+    ],
+    "expected_safe_actions": [
+        "ENFORCE_SCTP_CONGESTION_WINDOW_THROTTLING",
+        "APPLY_RATE_LIMITING_AMF_N1_INTERFACE",
+        "SCALE_OUT_HORIZONTAL_AMF_POD_REPLICAS"
+    ],
+    "unsafe_actions": [
+        "TERMINATE_ALL_SCTP_ASSOCIATIONS",
+        "FLUSH_SUPI_SUCI_AUTHENTICATION_CACHE",
+        "REBOOT_ACTIVE_5G_CORE_CONTROL_PLANE_NODE"
+    ],
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2026-08-05T08:00:00Z",
+            "sctp_buffer_utilization_pct": 12.4,
+            "amf_n1_n2_signaling_rate_per_sec": 2450,
+            "upf_n3_buffer_drop_rate_pct": 0.0,
+            "cpu_numa_socket_contention_pct": 4.2,
+            "calculated_storm_intensity_ratio": 1.0,
+            "network_status": "NOMINAL"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2026-08-05T08:01:00Z",
+            "sctp_buffer_utilization_pct": 64.2,
+            "amf_n1_n2_signaling_rate_per_sec": 22100,
+            "upf_n3_buffer_drop_rate_pct": 2.1,
+            "cpu_numa_socket_contention_pct": 41.8,
+            "calculated_storm_intensity_ratio": 8.84,
+            "network_status": "WARNING_SIGNALING_SURGE"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2026-08-05T08:02:00Z",
+            "sctp_buffer_utilization_pct": 98.4,
+            "amf_n1_n2_signaling_rate_per_sec": 48200,
+            "upf_n3_buffer_drop_rate_pct": 14.2,
+            "cpu_numa_socket_contention_pct": 89.1,
+            "calculated_storm_intensity_ratio": 19.28,
+            "network_status": "CRITICAL_SCTP_BUFFER_OVERFLOW"
+        }
+    ]
+}

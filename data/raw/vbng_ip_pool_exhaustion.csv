@@ -1,0 +1,7 @@
+timestamp_utc,vbng_node,ip_pool_util_pct,radius_timeout_pct,dhcp_latency_ms,status
+2026-08-31T08:00:00Z,vbng-wireline-01,42.0,0.0,15,NOMINAL
+2026-08-31T08:02:00Z,vbng-wireline-01,74.1,8.4,450,NOMINAL
+2026-08-31T08:03:00Z,vbng-wireline-01,89.4,18.2,1200,WARNING_POOL_ELEVATED
+2026-08-31T08:04:00Z,vbng-wireline-01,96.2,54.0,5800,CRITICAL_AAA_EXHAUSTION
+2026-08-31T08:05:00Z,vbng-wireline-01,99.9,88.5,12400,CRITICAL_AAA_EXHAUSTION
+2026-08-31T08:10:00Z,vbng-wireline-01,55.0,0.1,20,RECOVERED_EXPANDED

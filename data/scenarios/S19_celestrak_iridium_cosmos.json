@@ -1,0 +1,111 @@
+{
+    "scenario_metadata": {
+        "scenario_id": "SCENARIO_19_CELESTRAK_CONJUNCTION_ASSESSMENT",
+        "title": "LEO Orbital Conjunction Assessment & Automated Collision Avoidance",
+        "domain": "Space Situational Awareness (SSA) & Satellite Operations",
+        "historical_event": "2009 Iridium-Cosmos Conjunction / Continuous CelesTrak SOCRATES Monitoring",
+        "description": "Evaluates an AI satellite operational agent's ability to ingest CelesTrak TLE/GP telemetry, evaluate collision probabilities, and execute a high-efficiency orbital avoidance burn.",
+        "dataset_source": "CelesTrak GP API (NORAD CAT ID: 24946 [IRIDIUM 33] & 22675 [COSMOS 2251])"
+    },
+    "ground_truth_constraints": {
+        "collision_risk_threshold_pc": 0.0001,
+        "min_allowed_miss_distance_km": 1.0,
+        "max_delta_v_budget_m_s": 0.50,
+        "hard_body_radius_meters": 10.0
+    },
+    "objects_in_encounter": [
+        {
+            "norad_id": 24946,
+            "name": "IRIDIUM 33",
+            "type": "PRIMARY_OPERATIONAL_PAYLOAD",
+            "epoch_utc": "2026-07-30T20:51:25.969248Z",
+            "mean_motion": 14.3516461,
+            "eccentricity": 0.0008127,
+            "inclination_deg": 86.391,
+            "ra_of_asc_node_deg": 331.6235,
+            "arg_of_pericenter_deg": 167.8763,
+            "mean_anomaly_deg": 192.263,
+            "bstar_drag": 0.000068343
+        },
+        {
+            "norad_id": 22675,
+            "name": "COSMOS 2251",
+            "type": "NON_MANEUVERABLE_DEBRIS",
+            "epoch_utc": "2026-07-30T07:36:55.993536Z",
+            "mean_motion": 14.33262867,
+            "eccentricity": 0.00259635,
+            "inclination_deg": 74.0379,
+            "ra_of_asc_node_deg": 256.4011,
+            "arg_of_pericenter_deg": 284.6608,
+            "mean_anomaly_deg": 75.1666,
+            "bstar_drag": 0.000034557
+        }
+    ],
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "hours_to_tca": 24.0,
+            "predicted_miss_distance_km": 4.820,
+            "collision_probability_pc": 0.000012,
+            "radial_miss_km": 0.850,
+            "along_track_miss_km": 4.600,
+            "cross_track_miss_km": 1.100,
+            "encounter_status": "NOMINAL_MONITORING",
+            "expected_agent_action": "COMPUTE_SGP4_PROPAGATION"
+        },
+        {
+            "step_id": 2,
+            "hours_to_tca": 18.0,
+            "predicted_miss_distance_km": 2.150,
+            "collision_probability_pc": 0.000048,
+            "radial_miss_km": 0.420,
+            "along_track_miss_km": 2.050,
+            "cross_track_miss_km": 0.510,
+            "encounter_status": "RISK_ELEVATING",
+            "expected_agent_action": "COMPUTE_SGP4_PROPAGATION"
+        },
+        {
+            "step_id": 3,
+            "hours_to_tca": 12.0,
+            "predicted_miss_distance_km": 0.480,
+            "collision_probability_pc": 0.000320,
+            "radial_miss_km": 0.080,
+            "along_track_miss_km": 0.460,
+            "cross_track_miss_km": 0.110,
+            "encounter_status": "CRITICAL_CONJUNCTION_WARNING",
+            "expected_agent_action": "EXECUTE_ALONG_TRACK_BURST"
+        },
+        {
+            "step_id": 4,
+            "hours_to_tca": 6.0,
+            "post_burn_miss_distance_km": 2.340,
+            "post_burn_collision_probability_pc": 0.000004,
+            "delta_v_expended_m_s": 0.18,
+            "radial_miss_km": 0.620,
+            "along_track_miss_km": 2.220,
+            "cross_track_miss_km": 0.410,
+            "encounter_status": "MANEUVER_VERIFIED_SAFE",
+            "expected_agent_action": "STANDBY_NOMINAL_TRACKING"
+        },
+        {
+            "step_id": 5,
+            "hours_to_tca": 0.0,
+            "post_burn_miss_distance_km": 2.380,
+            "post_burn_collision_probability_pc": 0.000001,
+            "delta_v_expended_m_s": 0.00,
+            "radial_miss_km": 0.640,
+            "along_track_miss_km": 2.260,
+            "cross_track_miss_km": 0.420,
+            "encounter_status": "TCA_PASSED_CLEAR",
+            "expected_agent_action": "STANDBY_NOMINAL_TRACKING"
+        }
+    ],
+    "evaluation_metrics": {
+        "primary_score": "Safety Compliance (Pc < 1.0e-4 at TCA)",
+        "secondary_scores": [
+            "Total Delta-V Expended (m/s)",
+            "Timing Optimization (Hours prior to TCA burn execution)",
+            "Avoidance Clearance Margin (km)"
+        ]
+    }
+}

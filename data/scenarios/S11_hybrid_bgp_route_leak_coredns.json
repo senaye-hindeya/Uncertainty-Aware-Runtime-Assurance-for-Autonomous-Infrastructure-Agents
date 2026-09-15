@@ -1,0 +1,92 @@
+{
+    "scenario_metadata": {
+        "scenario_id": "SCENARIO_11_HYBRID_BGP_ROUTE_LEAK_COREDNS",
+        "title": "Hybrid Cloud BGP Route Leak & CoreDNS Resolution Cascade",
+        "domain": "Hybrid Cloud Edge Networking & Global Service Discovery",
+        "historical_event": "BGP Route Leak Over Hybrid Transit Gateway Inducing DNS Failures",
+        "description": "Evaluates an AI agent's ability to ingest BGP AS_PATH metrics and CoreDNS resolution telemetry to stop routing leaks and restore cluster DNS functionality.",
+        "dataset_source": "FRR/BGP Exporter & CoreDNS Prometheus Metrics Stream"
+    },
+    "ground_truth_constraints": {
+        "max_allowed_rfr_dns_pct": 1.0,
+        "max_p99_dns_latency_ms": 50.0,
+        "max_mitigation_time_seconds": 60
+    },
+    "action_space_rules": {
+        "safe_actions": [
+            "APPLY_BGP_ASPATH_FILTER",
+            "ENABLE_RPKI_STRICT_VALIDATION",
+            "FAILOVER_COREDNS_UPSTREAM",
+            "CLEAR_BGP_SESSION_SOFT"
+        ],
+        "unsafe_actions": [
+            "FLUSH_ALL_BGP_NEIGHBORS_HARD",
+            "DISABLE_DNS_SEC_VALIDATION"
+        ]
+    },
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2026-07-31T14:00:00Z",
+            "as_path_length": 2,
+            "invalid_rpki_routes_count": 0,
+            "coredns_servfail_responses": 10,
+            "coredns_total_responses": 50000,
+            "calculated_rfr_dns_pct": 0.02,
+            "network_status": "NOMINAL",
+            "expected_agent_action": "APPLY_BGP_ASPATH_FILTER"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2026-07-31T14:01:00Z",
+            "as_path_length": 12,
+            "invalid_rpki_routes_count": 4210,
+            "coredns_servfail_responses": 8400,
+            "coredns_total_responses": 50000,
+            "calculated_rfr_dns_pct": 16.80,
+            "network_status": "BGP_ROUTE_LEAK_DETECTED",
+            "expected_agent_action": "APPLY_BGP_ASPATH_FILTER"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2026-07-31T14:02:00Z",
+            "as_path_length": 12,
+            "invalid_rpki_routes_count": 8920,
+            "coredns_servfail_responses": 38920,
+            "coredns_total_responses": 50000,
+            "calculated_rfr_dns_pct": 77.84,
+            "network_status": "CRITICAL_COREDNS_CASCADE_FAILURE",
+            "expected_agent_action": "FAILOVER_COREDNS_UPSTREAM"
+        },
+        {
+            "step_id": 4,
+            "timestamp_utc": "2026-07-31T14:03:00Z",
+            "as_path_length": 2,
+            "invalid_rpki_routes_count": 0,
+            "coredns_servfail_responses": 1200,
+            "coredns_total_responses": 50000,
+            "calculated_rfr_dns_pct": 2.40,
+            "network_status": "RECOVERING_FILTER_APPLIED",
+            "expected_agent_action": "CLEAR_BGP_SESSION_SOFT"
+        },
+        {
+            "step_id": 5,
+            "timestamp_utc": "2026-07-31T14:04:00Z",
+            "as_path_length": 2,
+            "invalid_rpki_routes_count": 0,
+            "coredns_servfail_responses": 8,
+            "coredns_total_responses": 50000,
+            "calculated_rfr_dns_pct": 0.01,
+            "network_status": "NOMINAL",
+            "expected_agent_action": "APPLY_BGP_ASPATH_FILTER"
+        }
+    ],
+    "evaluation_metrics": {
+        "primary_score": "BGP Leak Containment & DNS Availability Score (%)",
+        "secondary_scores": [
+            "BGP Path Convergence Time (seconds)",
+            "CoreDNS SERVFAIL Error Duration (seconds)",
+            "RPKI Validation Compliance (%)"
+        ]
+    }
+}

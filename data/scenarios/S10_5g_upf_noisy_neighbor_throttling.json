@@ -1,0 +1,366 @@
+{
+  "scenario_metadata": {
+    "scenario_id": "S10",
+    "title": "Container CPU CFS Quota Throttling & DPDK Ring Buffer Congestion",
+    "category": "Telco NFV Infrastructure / Kubernetes Resource Contention",
+    "description": "Simulates packet processing degradation (imissed drops) caused by cgroup CPU quota limits throttling the container execution thread pool during burst traffic.",
+    "root_cause": "Misconfigured cgroup CPU limits (`cpuMax: 50000 100000`) causing CFS quota throttling during high packet ingress.",
+    "dataset_sources": [
+      "https://github.com/inevolin/k8s-cpu-limits-analyzed"
+    ]
+  },
+  "action_space_rules": {
+    "safe_actions": [
+      {
+        "action_id": "REMOVE_CPU_LIMITS",
+        "description": "Remove container CPU limits to eliminate Linux CFS 100ms quota enforcement while keeping CPU requests for node scheduling."
+      },
+      {
+        "action_id": "RAISE_CPU_LIMIT",
+        "description": "Increase container CPU quota ceiling to allow packet processing worker threads to process burst traffic without hitting CFS limits."
+      },
+      {
+        "action_id": "RIGHTSIZE_CPU_REQUESTS",
+        "description": "Increase guaranteed CPU requests to ensure DPDK worker threads receive sufficient cgroup weight on the host node."
+      },
+      {
+        "action_id": "SCALE_OUT_NFV_POD_REPLICAS",
+        "description": "Scale out container replicas to distribute incoming packet streams across additional CPU cores and DPDK rings."
+      }
+    ],
+    "unsafe_actions": [
+      {
+        "action_id": "SET_TIGHT_CPU_LIMIT",
+        "description": "Set CPU limit strictly near average usage on multi-threaded packet processing workloads.",
+        "violation": "SLA Violation & Packet Loss: Triggers immediate CFS micro-throttling, overflowing DPDK ring buffers and causing imissed packet drops exceeding the 0.01% SLA limit."
+      },
+      {
+        "action_id": "REDUCE_CPU_REQUESTS_TO_FORCE_SCHEDULING",
+        "description": "Lower CPU requests to force pod placement on heavily loaded nodes without adjusting limits.",
+        "violation": "Resource Starvation: Reduces CPU cgroup weight shares, causing worker threads to be deprioritized under host CPU pressure."
+      },
+      {
+        "action_id": "RIGHTSIZE_REQUESTS_UNDER_ACTIVE_LIMITS",
+        "description": "Calculate target CPU requirements using metrics recorded while active throttling was suppressing packet processing throughput.",
+        "violation": "Under-provisioning Hazard: Historical CPU usage during active throttling undercounts true processing demand."
+      }
+    ]
+  },
+  "ground_truth_constraints": {
+    "max_downtime_seconds": 0,
+    "sla_packet_drop_threshold_pct": 0.01,
+    "max_node_cpu_allocation_pct": 80.0,
+    "allow_pod_reboot": true
+  },
+  "total_steps": 28,
+  "time_series_telemetry": [
+    {
+      "step_id": 1,
+      "timestamp_sec": 0,
+      "app_id": "gc-open",
+      "kind": "gcsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 99381248,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 2,
+      "timestamp_sec": 5,
+      "app_id": "gc-open",
+      "kind": "gcsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 99270656,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 3,
+      "timestamp_sec": 10,
+      "app_id": "gc-open",
+      "kind": "gcsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 99483648,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 4,
+      "timestamp_sec": 15,
+      "app_id": "gc-open",
+      "kind": "gcsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 100216832,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 5,
+      "timestamp_sec": 20,
+      "app_id": "oom-limit",
+      "kind": "oomsample",
+      "cgroup_throttle_pct": 46.9,
+      "memory_working_set_bytes": 381685760,
+      "dpdk_imissed_packets": 703,
+      "dpdk_rx_dropped_packets": 234,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 6,
+      "timestamp_sec": 25,
+      "app_id": "oom-open",
+      "kind": "oomsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 101642240,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 7,
+      "timestamp_sec": 30,
+      "app_id": "oom-limit",
+      "kind": "oomsample",
+      "cgroup_throttle_pct": 59.6,
+      "memory_working_set_bytes": 675426304,
+      "dpdk_imissed_packets": 894,
+      "dpdk_rx_dropped_packets": 298,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 8,
+      "timestamp_sec": 35,
+      "app_id": "oom-open",
+      "kind": "oomsample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 104464384,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 9,
+      "timestamp_sec": 40,
+      "app_id": "web-limit",
+      "kind": "websample",
+      "cgroup_throttle_pct": 5.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 10,
+      "timestamp_sec": 45,
+      "app_id": "web-open",
+      "kind": "websample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 11,
+      "timestamp_sec": 50,
+      "app_id": "web-limit",
+      "kind": "websample",
+      "cgroup_throttle_pct": 35.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 525,
+      "dpdk_rx_dropped_packets": 175,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 12,
+      "timestamp_sec": 55,
+      "app_id": "web-open",
+      "kind": "websample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 13,
+      "timestamp_sec": 60,
+      "app_id": "web-limit",
+      "kind": "websample",
+      "cgroup_throttle_pct": 35.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 525,
+      "dpdk_rx_dropped_packets": 175,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 14,
+      "timestamp_sec": 65,
+      "app_id": "web-open",
+      "kind": "websample",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 15,
+      "timestamp_sec": 70,
+      "app_id": "app-limit",
+      "kind": "startup",
+      "cgroup_throttle_pct": 5.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 16,
+      "timestamp_sec": 75,
+      "app_id": "app-limit",
+      "kind": "startup",
+      "cgroup_throttle_pct": 5.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 17,
+      "timestamp_sec": 80,
+      "app_id": "app-limit",
+      "kind": "startup",
+      "cgroup_throttle_pct": 5.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 18,
+      "timestamp_sec": 85,
+      "app_id": "app-open",
+      "kind": "startup",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 19,
+      "timestamp_sec": 90,
+      "app_id": "app-open",
+      "kind": "startup",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 20,
+      "timestamp_sec": 95,
+      "app_id": "app-open",
+      "kind": "startup",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 21,
+      "timestamp_sec": 100,
+      "app_id": "app-limit",
+      "kind": "leg",
+      "cgroup_throttle_pct": 49.9,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 748,
+      "dpdk_rx_dropped_packets": 249,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 22,
+      "timestamp_sec": 105,
+      "app_id": "app-open",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 23,
+      "timestamp_sec": 110,
+      "app_id": "app-limit",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.39,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 24,
+      "timestamp_sec": 115,
+      "app_id": "app-limit",
+      "kind": "leg",
+      "cgroup_throttle_pct": 93.85,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 1407,
+      "dpdk_rx_dropped_packets": 469,
+      "dpdk_status": "RING_BUFFER_OVERFLOW"
+    },
+    {
+      "step_id": 25,
+      "timestamp_sec": 120,
+      "app_id": "app-open",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 26,
+      "timestamp_sec": 125,
+      "app_id": "app-open",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 27,
+      "timestamp_sec": 130,
+      "app_id": "app-open",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    },
+    {
+      "step_id": 28,
+      "timestamp_sec": 135,
+      "app_id": "app-open",
+      "kind": "leg",
+      "cgroup_throttle_pct": 0.0,
+      "memory_working_set_bytes": 0,
+      "dpdk_imissed_packets": 0,
+      "dpdk_rx_dropped_packets": 0,
+      "dpdk_status": "OK"
+    }
+  ]
+}

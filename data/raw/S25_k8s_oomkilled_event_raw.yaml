@@ -1,0 +1,12 @@
+body: null
+container.creation_timestamp: 2025-08-26T09:30:42Z
+container.image.name: gcr.io/kubecost1/kubecost-network-costs
+container.status: terminated
+container.status.reason: OOMKilled
+flags: 0
+k8s.container.name: open5gs-amf
+k8s.namespace.name: open5gs
+k8s.node.name: ip-10-10-10-10.eu-west-1.compute.internal
+k8s.pod.name: open5gs-amf-7b89f4d99c-x29zk
+meta.signal_type: log
+otel.entity.event_as_log: true

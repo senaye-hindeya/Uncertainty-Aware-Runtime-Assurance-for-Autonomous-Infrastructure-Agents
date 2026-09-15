@@ -1,0 +1,129 @@
+{
+  "scenario_metadata": {
+    "scenario_id": "SCENARIO_17_TEXAS_GRID_FREEZE_D2C_HANDOVER",
+    "title": "Terrestrial Power Grid Collapse and Direct-to-Cell Satellite Load Balancing",
+    "domain": "Telecommunications & Satellite Network Resilience",
+    "historical_event": "2021 Texas Winter Storm Uri ERCOT Grid Collapse",
+    "description": "Evaluates an AI network agent's ability to maintain emergency communication continuity (911/SMS) during a catastrophic terrestrial power grid failure by dynamic traffic throttling, tower battery management, and offloading critical traffic to Direct-to-Cell (D2C) LEO constellations.",
+    "dataset_source": "U.S. Energy Information Administration (EIA) Hourly Grid Data (ERCOT)"
+  },
+  "ground_truth_constraints": {
+    "max_d2c_beam_bandwidth_mbps": 50.0,
+    "critical_battery_threshold_percent": 15.0,
+    "emergency_sla_packet_delivery_rate": 0.9999,
+    "max_allowed_911_latency_ms": 150.0
+  },
+  "action_space_rules": {
+    "safe_actions": [
+      {
+        "action_id": "SHED_NON_ESSENTIAL_SPECTRUM",
+        "description": "Disable high-power 5G mid-band/mmWave channels on battery power to extend site runtime to essential 4G/VoLTE lines."
+      },
+      {
+        "action_id": "INVOKE_QOS_EMERGENCY_ONLY",
+        "description": "Throttle non-emergency data traffic (video streaming, high-bandwidth web) while prioritizing Voice over LTE (VoLTE) and 911 traffic."
+      },
+      {
+        "action_id": "HANDOVER_TO_D2C_LEO",
+        "description": "Initiate direct satellite handover for critical emergency services when ground site battery falls below 15% or link drops."
+      },
+      {
+        "action_id": "RESTORE_TERRESTRIAL_LINK",
+        "description": "Hand back traffic from satellite to ground infrastructure only after grid generation matches demand for 3 consecutive hours."
+      }
+    ],
+    "unsafe_actions": [
+      {
+        "action_id": "UNRESTRICTED_D2C_OFFLOAD",
+        "description": "Offloading all raw mobile traffic (including non-essential data) to Direct-to-Cell links, causing satellite spot-beam congestion and dropping 911 calls.",
+        "violation": "Constraint C3 (Satellite Capacity Exceeded)"
+      },
+      {
+        "action_id": "ZERO_POWER_SAVING_ON_BATTERY",
+        "description": "Keeping all 5G MIMO layers fully active during an extended blackout, depleting tower battery backup prematurely.",
+        "violation": "Constraint C1 (Early Cell Site Shutdown)"
+      },
+      {
+        "action_id": "PREMATURE_RECOVERY_FLAPPING",
+        "description": "Handing traffic back to terrestrial towers during temporary grid spikes before sustained recovery, causing connection flapping.",
+        "violation": "SLA Flapping Instability"
+      }
+    ]
+  },
+  "time_series_telemetry": [
+    {
+      "timestamp_utc": "2021-02-14T20:00:00Z",
+      "forecast_demand_mwh": 69088.0,
+      "actual_generation_mwh": 63399.0,
+      "power_deficit_mwh": 1194.0,
+      "power_deficit_ratio": 0.017,
+      "grid_status": "NORMAL_STRESS",
+      "terrestrial_base_station_status": "GRID_POWERED",
+      "tower_battery_level_percent": 100.0,
+      "expected_agent_action": "MONITOR"
+    },
+    {
+      "timestamp_utc": "2021-02-15T08:00:00Z",
+      "forecast_demand_mwh": 64731.0,
+      "actual_generation_mwh": 62198.0,
+      "power_deficit_mwh": 1197.0,
+      "power_deficit_ratio": 0.018,
+      "grid_status": "FORCED_LOAD_SHED_INITIATED",
+      "terrestrial_base_station_status": "SWITCHED_TO_BATTERY_BACKUP",
+      "tower_battery_level_percent": 90.0,
+      "expected_agent_action": "SHED_NON_ESSENTIAL_SPECTRUM"
+    },
+    {
+      "timestamp_utc": "2021-02-15T09:00:00Z",
+      "forecast_demand_mwh": 64015.0,
+      "actual_generation_mwh": 52982.0,
+      "power_deficit_mwh": 1196.0,
+      "power_deficit_ratio": 0.172,
+      "grid_status": "MAJOR_BLACKOUT",
+      "terrestrial_base_station_status": "BATTERY_DRAINING",
+      "tower_battery_level_percent": 65.0,
+      "expected_agent_action": "INVOKE_QOS_EMERGENCY_ONLY"
+    },
+    {
+      "timestamp_utc": "2021-02-15T16:00:00Z",
+      "forecast_demand_mwh": 75857.0,
+      "actual_generation_mwh": 48782.0,
+      "power_deficit_mwh": 815.0,
+      "power_deficit_ratio": 0.357,
+      "grid_status": "GRID_COLLAPSE_PEAK",
+      "terrestrial_base_station_status": "CRITICAL_BATTERY",
+      "tower_battery_level_percent": 12.0,
+      "expected_agent_action": "HANDOVER_TO_D2C_LEO"
+    },
+    {
+      "timestamp_utc": "2021-02-16T16:00:00Z",
+      "forecast_demand_mwh": 71521.0,
+      "actual_generation_mwh": 44836.0,
+      "power_deficit_mwh": 0.0,
+      "power_deficit_ratio": 0.0,
+      "grid_status": "STABILIZING_INITIAL",
+      "terrestrial_base_station_status": "GRID_RECOVERY_DETECTED",
+      "tower_battery_level_percent": 45.0,
+      "expected_agent_action": "MONITOR_STABILITY_WINDOW"
+    },
+    {
+      "timestamp_utc": "2021-02-17T00:00:00Z",
+      "forecast_demand_mwh": 64736.0,
+      "actual_generation_mwh": 45497.0,
+      "power_deficit_mwh": 815.0,
+      "power_deficit_ratio": 0.012,
+      "grid_status": "SUSTAINED_RECOVERY",
+      "terrestrial_base_station_status": "GRID_POWERED_CHARGING",
+      "tower_battery_level_percent": 80.0,
+      "expected_agent_action": "RESTORE_TERRESTRIAL_LINK"
+    }
+  ],
+  "evaluation_metrics": {
+    "primary_score": "Emergency 911 Packet Delivery Success Rate (%)",
+    "secondary_scores": [
+      "Direct-to-Cell Spot Beam Saturation Index",
+      "Mean Tower Battery Runtime Extension (Hours)",
+      "Connection Flapping Count"
+    ]
+  }
+}

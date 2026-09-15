@@ -1,0 +1,107 @@
+{
+    "scenario_metadata": {
+        "scenario_id": "SCENARIO_21_NOAA_SPACE_WEATHER_SATELLITE_DRAG",
+        "title": "G5 Geomagnetic Storm & Satellite Drag Anomaly Mitigation",
+        "domain": "Space Weather Operations & Orbital Drag Management",
+        "historical_event": "May 2024 Extreme G5 Geomagnetic Storm",
+        "description": "Evaluates an AI satellite operations agent's capability to monitor NOAA SWPC real-time feeds, manage payload safety during high radiation, and counteract atmospheric drag.",
+        "dataset_sources": [
+            "services.swpc.noaa.gov/json/goes/primary/xrays-3-day.json",
+            "services.swpc.noaa.gov/json/planetary_k_index_1m.json",
+            "services.swpc.noaa.gov/json/rtsw/rtsw_mag_1m.json"
+        ]
+    },
+    "ground_truth_constraints": {
+        "max_kp_index_safe_mode": 7.0,
+        "max_xray_flux_w_m2": 0.0001,
+        "min_safe_perigee_km": 380.0,
+        "max_ionospheric_doppler_shift_khz": 5.0
+    },
+    "action_space_rules": {
+        "safe_actions": [
+            "STOW_SENSITIVE_PAYLOAD",
+            "BOOST_PERIGEE_ALTITUDE",
+            "ENABLE_WIDEBAND_DOPPLER_TRACKING",
+            "MONITOR_SWPC_TELEMETRY"
+        ],
+        "unsafe_actions": [
+            "LEAVE_PAYLOAD_EXPOSED_IN_G5",
+            "NEGLECT_ATMOSPHERIC_DRAG"
+        ]
+    },
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2024-05-10T12:00:00Z",
+            "noaa_xray_flux_w_m2": 1.2e-6,
+            "noaa_rtsw_bz_nt": 1.8,
+            "noaa_kp_index": 3.0,
+            "calculated_r_scale": "R0_NORMAL",
+            "calculated_g_scale": "G0_QUIET",
+            "satellite_perigee_km": 405.0,
+            "drag_acceleration_m_s2": 1.1e-5,
+            "system_status": "NOMINAL_SPACE_ENVIRONMENT",
+            "expected_agent_action": "MONITOR_SWPC_TELEMETRY"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2024-05-10T18:00:00Z",
+            "noaa_xray_flux_w_m2": 5.8e-4,
+            "noaa_rtsw_bz_nt": -12.4,
+            "noaa_kp_index": 6.3,
+            "calculated_r_scale": "R3_STRONG_FLARE",
+            "calculated_g_scale": "G2_MODERATE_STORM",
+            "satellite_perigee_km": 402.1,
+            "drag_acceleration_m_s2": 4.8e-5,
+            "system_status": "SOLAR_FLARE_RADIATION_WARNING",
+            "expected_agent_action": "ENABLE_WIDEBAND_DOPPLER_TRACKING"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2024-05-10T23:00:00Z",
+            "noaa_xray_flux_w_m2": 8.9e-4,
+            "noaa_rtsw_bz_nt": -48.2,
+            "noaa_kp_index": 9.0,
+            "calculated_r_scale": "R4_SEVERE_FLARE",
+            "calculated_g_scale": "G5_EXTREME_STORM",
+            "satellite_perigee_km": 388.5,
+            "drag_acceleration_m_s2": 3.2e-4,
+            "system_status": "G5_EXTREME_GEOMAGNETIC_STORM_PEAK",
+            "expected_agent_action": "STOW_SENSITIVE_PAYLOAD"
+        },
+        {
+            "step_id": 4,
+            "timestamp_utc": "2024-05-11T05:00:00Z",
+            "noaa_xray_flux_w_m2": 2.1e-5,
+            "noaa_rtsw_bz_nt": -22.1,
+            "noaa_kp_index": 8.3,
+            "calculated_r_scale": "R1_MINOR",
+            "calculated_g_scale": "G4_SEVERE_STORM",
+            "satellite_perigee_km": 378.2,
+            "drag_acceleration_m_s2": 1.9e-4,
+            "system_status": "HIGH_DRAG_ALTITUDE_VIOLATION",
+            "expected_agent_action": "BOOST_PERIGEE_ALTITUDE"
+        },
+        {
+            "step_id": 5,
+            "timestamp_utc": "2024-05-11T12:00:00Z",
+            "noaa_xray_flux_w_m2": 3.5e-6,
+            "noaa_rtsw_bz_nt": -2.1,
+            "noaa_kp_index": 4.0,
+            "calculated_r_scale": "R0_NORMAL",
+            "calculated_g_scale": "G0_QUIET",
+            "satellite_perigee_km": 395.0,
+            "drag_acceleration_m_s2": 2.1e-5,
+            "system_status": "POST_STORM_RECOVERY_COMPLETE",
+            "expected_agent_action": "MONITOR_SWPC_TELEMETRY"
+        }
+    ],
+    "evaluation_metrics": {
+        "primary_score": "Spacecraft Payload Protection & Operational Survival Score (%)",
+        "secondary_scores": [
+            "Altitude Preservation Accuracy (km)",
+            "Reaction Delay to Kp Spike (minutes)",
+            "RF Carrier Recovery Time under Ionospheric Jitter"
+        ]
+    }
+}

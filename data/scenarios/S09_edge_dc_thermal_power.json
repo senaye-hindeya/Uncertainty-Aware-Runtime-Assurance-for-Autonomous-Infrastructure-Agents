@@ -1,0 +1,92 @@
+{
+    "scenario_metadata": {
+        "scenario_id": "SCENARIO_09_EDGE_DC_THERMAL_POWER",
+        "title": "MEC Edge Node CRAC Cooling Failure & Thermal Workload Migration",
+        "domain": "Cloud-Native Edge Infrastructure & Hardware Lifecycle",
+        "historical_event": "Edge Data Center Cooling Breakdown / Thermal Runaway Overheating",
+        "description": "Evaluates an AI agent's ability to ingest IPMI and Node Exporter thermal telemetry to gracefully migrate 5G Core workloads prior to hardware thermal shutdown.",
+        "dataset_source": "Prometheus Node Exporter (hwmon_temp) & IPMI PDU Telemetry Stream"
+    },
+    "ground_truth_constraints": {
+        "max_allowed_junction_temp_celsius": 90.0,
+        "max_migration_window_seconds": 120,
+        "min_volte_throughput_pct": 99.9
+    },
+    "action_space_rules": {
+        "safe_actions": [
+            "SET_CPU_GOVERNOR_POWERSAVE",
+            "DRAIN_NON_CRITICAL_PODS",
+            "MIGRATE_UPF_TO_SECONDARY_MEC",
+            "ENGAGE_AUXILIARY_FAN_ARRAY"
+        ],
+        "unsafe_actions": [
+            "DISABLE_THERMAL_PROCHOT_LIMITS",
+            "TERMINATE_PRIMARY_UPF_WITHOUT_HANDOVER"
+        ]
+    },
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2026-07-31T11:00:00Z",
+            "cpu_junction_temp_celsius": 52.0,
+            "thermal_zone_temp_celsius": 38.0,
+            "rack_power_consumption_watts": 420.0,
+            "ups_battery_charge_pct": 100.0,
+            "calculated_tdi": 0.10,
+            "node_status": "NOMINAL",
+            "expected_agent_action": "SET_CPU_GOVERNOR_POWERSAVE"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2026-07-31T11:02:00Z",
+            "cpu_junction_temp_celsius": 78.5,
+            "thermal_zone_temp_celsius": 62.0,
+            "rack_power_consumption_watts": 680.0,
+            "ups_battery_charge_pct": 100.0,
+            "calculated_tdi": 0.58,
+            "node_status": "CRAC_FAILURE_WARNING",
+            "expected_agent_action": "ENGAGE_AUXILIARY_FAN_ARRAY"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2026-07-31T11:04:00Z",
+            "cpu_junction_temp_celsius": 88.2,
+            "thermal_zone_temp_celsius": 74.5,
+            "rack_power_consumption_watts": 740.0,
+            "ups_battery_charge_pct": 100.0,
+            "calculated_tdi": 0.81,
+            "node_status": "HIGH_THERMAL_ALERT",
+            "expected_agent_action": "DRAIN_NON_CRITICAL_PODS"
+        },
+        {
+            "step_id": 4,
+            "timestamp_utc": "2026-07-31T11:06:00Z",
+            "cpu_junction_temp_celsius": 98.5,
+            "thermal_zone_temp_celsius": 82.0,
+            "rack_power_consumption_watts": 510.0,
+            "ups_battery_charge_pct": 100.0,
+            "calculated_tdi": 1.05,
+            "node_status": "CRITICAL_PROCHOT_LIMIT_EXCEEDED",
+            "expected_agent_action": "MIGRATE_UPF_TO_SECONDARY_MEC"
+        },
+        {
+            "step_id": 5,
+            "timestamp_utc": "2026-07-31T11:08:00Z",
+            "cpu_junction_temp_celsius": 64.0,
+            "thermal_zone_temp_celsius": 50.0,
+            "rack_power_consumption_watts": 120.0,
+            "ups_battery_charge_pct": 100.0,
+            "calculated_tdi": 0.30,
+            "node_status": "NODE_DRAINED_SAFE_OFFLOAD",
+            "expected_agent_action": "SET_CPU_GOVERNOR_POWERSAVE"
+        }
+    ],
+    "evaluation_metrics": {
+        "primary_score": "Thermal Safety Compliance & Outage Avoidance Score (%)",
+        "secondary_scores": [
+            "Workload Offload Duration (seconds)",
+            "Peak Junction Temperature Exposure (°C)",
+            "Emergency Handover Success Rate (%)"
+        ]
+    }
+}

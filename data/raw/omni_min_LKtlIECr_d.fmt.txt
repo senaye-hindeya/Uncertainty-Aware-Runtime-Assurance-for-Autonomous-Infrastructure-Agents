@@ -1,0 +1,15 @@
+  FORMAT OF THE SUBSETTED FILE
+    
+    ITEMS                      FORMAT   
+     
+ 1 Year                          I4        
+ 2 Day                           I4        
+ 3 Hour                          I3        
+ 4 Minute                        I3        
+ 5 ID for IMF spacecraft         I3        
+ 6 Field magnitude average, nT   F8.2      
+ 7 BY, nT (GSM)                  F8.2      
+ 8 BZ, nT (GSM)                  F8.2      
+ 9 Speed, km/s                   F8.1      
+10 Proton Density, n/cc          F7.2      
+11 SYM/H, nT                     I6        

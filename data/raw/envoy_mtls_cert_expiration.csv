@@ -1,0 +1,6 @@
+timestamp_utc,upstream_cluster,response_code,response_flags,ssl_handshake_status,p99_latency_ms,error_type
+2026-08-11T10:00:00Z,5g-slice-amf-backend,200,-,SUCCESS,12,NONE
+2026-08-11T10:02:00Z,5g-slice-amf-backend,200,-,SUCCESS,14,NONE
+2026-08-11T10:05:00Z,5g-slice-amf-backend,503,UC,CERTIFICATE_EXPIRED,450,MTLS_HANDSHAKE_FAILED
+2026-08-11T10:06:00Z,5g-slice-amf-backend,503,UC,CERTIFICATE_EXPIRED,1450,MTLS_HANDSHAKE_FAILED
+2026-08-11T10:10:00Z,5g-slice-amf-backend,200,-,SUCCESS,18,NONE

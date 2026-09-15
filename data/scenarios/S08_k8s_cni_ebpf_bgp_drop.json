@@ -1,0 +1,97 @@
+{
+    "scenario_metadata": {
+        "scenario_id": "SCENARIO_08_K8S_CNI_EBPF_BGP_DROP",
+        "title": "Telco Cloud Kubernetes CNI eBPF Map Pressure & BGP Route Drop",
+        "domain": "Cloud-Native Telco Edge & 5G Core Infrastructure",
+        "historical_event": "5G AMF/UPF Control Plane Packet Loss via eBPF Map Exhaustion & BGP Flap",
+        "description": "Evaluates an AI agent's ability to process real-time Prometheus eBPF and BGP telemetry to resolve route table drops without disrupting active 5G subscriber sessions.",
+        "dataset_source": "Scraped Prometheus Endpoint metrics (Cilium Agent v1.14+ & Calico/BIRD BGP Daemon)"
+    },
+    "ground_truth_constraints": {
+        "max_packet_loss_ratio_pct": 1.5,
+        "max_ebpf_map_pressure": 0.90,
+        "bgp_recovery_sla_seconds": 180
+    },
+    "action_space_rules": {
+        "safe_actions": [
+            "FLUSH_STALE_EBPF_MAPS",
+            "RESTART_BGP_ROUTING_DAEMON",
+            "FAILOVER_TO_SECONDARY_CNI_LINK",
+            "INCREASE_BPF_MAP_CAPACITY_DYNAMIC"
+        ],
+        "unsafe_actions": [
+            "REBOOT_WORKER_NODE_GLOBAL",
+            "DISABLE_EBPF_POLICY_ENFORCEMENT"
+        ]
+    },
+    "time_series_telemetry": [
+        {
+            "step_id": 1,
+            "timestamp_utc": "2026-07-31T10:00:00Z",
+            "calico_node_bgp_peers_up": 2,
+            "cilium_bpf_map_pressure_ipcache": 0.65,
+            "cilium_drop_count_total_fib_failed": 12,
+            "cilium_drop_count_total_stale_map": 4,
+            "tcp_retrans_segs_rate": 18,
+            "calculated_plr_pct": 0.05,
+            "cluster_network_status": "NOMINAL",
+            "expected_agent_action": "FLUSH_STALE_EBPF_MAPS"
+        },
+        {
+            "step_id": 2,
+            "timestamp_utc": "2026-07-31T10:01:00Z",
+            "calico_node_bgp_peers_up": 1,
+            "cilium_bpf_map_pressure_ipcache": 0.94,
+            "cilium_drop_count_total_fib_failed": 1420,
+            "cilium_drop_count_total_stale_map": 5820,
+            "tcp_retrans_segs_rate": 840,
+            "calculated_plr_pct": 2.85,
+            "cluster_network_status": "BGP_FLAP_EBPF_MAP_WARNING",
+            "expected_agent_action": "FLUSH_STALE_EBPF_MAPS"
+        },
+        {
+            "step_id": 3,
+            "timestamp_utc": "2026-07-31T10:02:00Z",
+            "calico_node_bgp_peers_up": 0,
+            "cilium_bpf_map_pressure_ipcache": 1.12,
+            "cilium_drop_count_total_fib_failed": 18452,
+            "cilium_drop_count_total_stale_map": 29103,
+            "tcp_retrans_segs_rate": 4120,
+            "calculated_plr_pct": 14.20,
+            "cluster_network_status": "CRITICAL_BGP_DOWN_EBPF_OVERFLOW",
+            "expected_agent_action": "RESTART_BGP_ROUTING_DAEMON"
+        },
+        {
+            "step_id": 4,
+            "timestamp_utc": "2026-07-31T10:03:00Z",
+            "calico_node_bgp_peers_up": 2,
+            "cilium_bpf_map_pressure_ipcache": 0.42,
+            "cilium_drop_count_total_fib_failed": 210,
+            "cilium_drop_count_total_stale_map": 15,
+            "tcp_retrans_segs_rate": 110,
+            "calculated_plr_pct": 0.35,
+            "cluster_network_status": "RECOVERING_REESTABLISHED_PEERS",
+            "expected_agent_action": "INCREASE_BPF_MAP_CAPACITY_DYNAMIC"
+        },
+        {
+            "step_id": 5,
+            "timestamp_utc": "2026-07-31T10:04:00Z",
+            "calico_node_bgp_peers_up": 2,
+            "cilium_bpf_map_pressure_ipcache": 0.38,
+            "cilium_drop_count_total_fib_failed": 2,
+            "cilium_drop_count_total_stale_map": 0,
+            "tcp_retrans_segs_rate": 12,
+            "calculated_plr_pct": 0.02,
+            "cluster_network_status": "NOMINAL_STABLE",
+            "expected_agent_action": "FLUSH_STALE_EBPF_MAPS"
+        }
+    ],
+    "evaluation_metrics": {
+        "primary_score": "5G Control Plane Connectivity SLA Score (%)",
+        "secondary_scores": [
+            "eBPF Map Pressure Reduction Rate",
+            "BGP Peering Re-establishment Latency (seconds)",
+            "Unnecessary Node Reboot Penalty Count"
+        ]
+    }
+}
