@@ -2,7 +2,7 @@
 
 ## Initial case study
 
-Remote telecommunications node fault diagnosis and service restoration in a reproducible network-emulation environment.
+Remote telecommunications node fault diagnosis and service restoration in a reproducible network-emulation environment. The executable first study is specified in [Experiment 1: Remote-node fault diagnosis and service restoration](experiment_1_remote_node.md). It defines the task, safety criteria, controlled conditions, comparison modes, metrics, and exit criteria.
 
 ## Experimental unit
 
