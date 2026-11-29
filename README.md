@@ -35,8 +35,8 @@ Candidate monitor decisions:
 
 | Component | Role | Status |
 |---|---|---|
-| Bounded/robust state estimation | Represent plausible states from uncertain telemetry | Small reference baseline implemented |
-| Bayesian state estimation | Probabilistic alternative for state inference | Research option; not implemented |
+| Bounded-interval telemetry aggregation | Baseline aggregation of same-time readings with explicit hard bounds | Small reference baseline implemented |
+| Bayesian or robust/set-based state estimation | Candidate methods for state inference | Research options; not implemented |
 | Outcome prediction | Predict safety-relevant consequences | Interface/design only |
 | Conformal prediction | Investigate prediction sets and validity under shift | Research option; not implemented |
 | Formal safety constraints | Express operational invariants | Basic interval-checking filter implemented |

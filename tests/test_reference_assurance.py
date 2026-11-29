@@ -9,7 +9,7 @@ from infra_assurance.safety.filter import IntervalSafetyFilter
 from infra_assurance.state.estimators import BoundedIntervalEstimator
 
 
-def test_estimator_intersects_consistent_hard_bounds():
+def test_estimator_intersects_consistent_same_time_hard_bounds():
     now = datetime.now(timezone.utc)
     observations = [
         TelemetryObservation("paths", 2, now, "a", 1, 3),
@@ -20,7 +20,7 @@ def test_estimator_intersects_consistent_hard_bounds():
     assert estimate.interval == Interval(2, 3)
 
 
-def test_estimator_marks_conflicting_sources():
+def test_estimator_marks_conflicting_same_time_sources():
     now = datetime.now(timezone.utc)
     observations = [
         TelemetryObservation("paths", 1, now, "a", 1, 1),
@@ -29,6 +29,19 @@ def test_estimator_marks_conflicting_sources():
     estimate = BoundedIntervalEstimator().estimate(observations, as_of=now).metrics["paths"]
     assert estimate.status == EstimateStatus.CONFLICTING
     assert estimate.interval == Interval(1, 3)
+
+
+def test_estimator_does_not_combine_different_observation_times():
+    now = datetime.now(timezone.utc)
+    observations = [
+        TelemetryObservation("paths", 2, now - timedelta(seconds=5), "older", 1, 3),
+        TelemetryObservation("paths", 1, now, "latest", 1, 1),
+    ]
+    estimate = BoundedIntervalEstimator().estimate(observations, as_of=now).metrics["paths"]
+    assert estimate.status == EstimateStatus.AVAILABLE
+    assert estimate.interval == Interval(1, 1)
+    assert estimate.observation_count == 1
+    assert estimate.discarded_count == 1
 
 
 def test_estimator_does_not_use_stale_observation():
