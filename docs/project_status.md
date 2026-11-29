@@ -6,7 +6,7 @@ Last restructured: 2026-11-29.
 
 - Research problem, provisional questions and architecture documented.
 - Canonical scenario schema and one illustrative remote-node case added.
-- Bounded interval estimator for observations with explicit hard error bounds.
+- Bounded-interval telemetry aggregation baseline using explicit hard bounds from the latest common observation timestamp; observations from different times are not intersected.
 - Basic safety filter checking predicted intervals against minimum/maximum constraints.
 - Conservative time-aware baseline policy for permit, diagnostic, modify, fallback and escalate.
 - Unit tests and a deterministic reference demonstration.
