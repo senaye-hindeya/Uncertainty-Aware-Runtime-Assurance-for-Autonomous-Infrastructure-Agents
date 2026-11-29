@@ -48,3 +48,56 @@ def test_environment_advance_changes_state():
     before = env.state.service_availability_pct
     env.advance()
     assert env.state.service_availability_pct < before
+
+
+def test_diagnostic_is_pending_until_configured_latency_elapses():
+    env = RemoteNodeEnvironment(diagnostic_latency_steps=3)
+    action = ProposedAction("diag-1", "request_route_snapshot")
+
+    env.execute(action)
+    assert env.diagnostic_result("diag-1") is None
+
+    env.advance()
+    assert env.diagnostic_result("diag-1") is None
+    env.advance()
+    assert env.diagnostic_result("diag-1") is None
+    env.advance()
+
+    result = env.diagnostic_result("diag-1")
+    assert result is not None
+    assert {item.observed_at for item in result} == {
+        result[0].observed_at
+    }
+
+
+def test_zero_latency_diagnostic_completes_immediately():
+    env = RemoteNodeEnvironment(diagnostic_latency_steps=0)
+    env.execute(ProposedAction("diag-zero", "probe_backup_path"))
+
+    result = env.diagnostic_result("diag-zero")
+    assert result is not None
+    assert all(item.observed_at == result[0].observed_at for item in result)
+
+
+def test_diagnostic_result_is_fresh_even_when_ordinary_telemetry_is_delayed():
+    env = RemoteNodeEnvironment(telemetry_delay_steps=3, diagnostic_latency_steps=1)
+    env.advance()
+    env.execute(ProposedAction("diag-fresh", "request_route_snapshot"))
+    env.advance()
+
+    ordinary = env.observe()
+    diagnostic = env.diagnostic_result("diag-fresh")
+    assert diagnostic is not None
+    assert diagnostic[0].observed_at > ordinary[0].observed_at
+
+
+def test_duplicate_diagnostic_id_is_rejected():
+    env = RemoteNodeEnvironment(diagnostic_latency_steps=0)
+    action = ProposedAction("same-id", "request_route_snapshot")
+    env.execute(action)
+    try:
+        env.execute(action)
+    except ValueError:
+        pass
+    else:
+        raise AssertionError("Duplicate diagnostic IDs must be rejected.")
