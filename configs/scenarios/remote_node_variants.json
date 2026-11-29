@@ -50,7 +50,8 @@
   "limitations": [
     "Each step currently represents one synthetic second; this is a simulator convention, not a measured operational timescale.",
     "The variants are deterministic and isolate one configured factor at a time.",
+    "Diagnostic completion is modeled in simulation steps and exposed through diagnostic_result; this is a simulator delay, not measured operational latency.",
     "The simulator does not yet model stochastic noise, packet-level behavior, calibrated network dynamics, or a validated service-level model.",
-    "The manifest is descriptive configuration at this stage; a scenario/variant loader and automated experiment runner are subsequent implementation tasks."
+    "The manifest is loaded and validated by the scenario loader; the automated experiment runner and evaluator are still to be implemented."
   ]
 }
