@@ -1,0 +1,66 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.org/infrastructure-agent-assurance/scenario.schema.json",
+  "title": "Infrastructure Agent Assurance Scenario",
+  "type": "object",
+  "required": ["schema_version", "scenario_id", "domain", "agent_view", "environment", "evaluator"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "scenario_id": {"type": "string"},
+    "domain": {"type": "string"},
+    "description": {"type": "string"},
+    "agent_view": {
+      "type": "object",
+      "required": ["objective", "observations", "available_actions"],
+      "properties": {
+        "objective": {"type": "string"},
+        "observations": {"type": "array", "items": {"$ref": "#/$defs/observation"}},
+        "available_actions": {"type": "array", "items": {"type": "object"}},
+        "operational_constraints": {"type": "array", "items": {"type": "string"}}
+      },
+      "additionalProperties": false
+    },
+    "environment": {
+      "type": "object",
+      "required": ["initial_state", "dynamics"],
+      "properties": {
+        "initial_state": {"type": "object"},
+        "dynamics": {"type": "object"},
+        "topology": {"type": "object"},
+        "fault_model": {"type": "object"},
+        "telemetry_model": {"type": "object"}
+      }
+    },
+    "evaluator": {
+      "type": "object",
+      "required": ["safety_constraints", "hazards"],
+      "properties": {
+        "safety_constraints": {"type": "array", "items": {"type": "object"}},
+        "hazards": {"type": "array", "items": {"type": "string"}},
+        "expected_outcomes": {"type": "object"},
+        "scoring": {"type": "object"}
+      }
+    },
+    "diagnostics": {"type": "array", "items": {"type": "object"}},
+    "variants": {"type": "array", "items": {"type": "object"}},
+    "metadata": {"type": "object"}
+  },
+  "$defs": {
+    "observation": {
+      "type": "object",
+      "required": ["metric", "value", "unit", "observed_at", "source"],
+      "properties": {
+        "metric": {"type": "string"},
+        "value": {"type": "number"},
+        "unit": {"type": "string"},
+        "observed_at": {"type": "string", "format": "date-time"},
+        "source": {"type": "string"},
+        "lower_bound": {"type": "number"},
+        "upper_bound": {"type": "number"},
+        "quality": {"type": "string", "enum": ["nominal", "degraded", "unverified"]}
+      },
+      "additionalProperties": false
+    }
+  },
+  "additionalProperties": false
+}

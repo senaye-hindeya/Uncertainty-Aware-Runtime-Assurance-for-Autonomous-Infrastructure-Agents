@@ -1,0 +1,20 @@
+{
+  "estimator": {
+    "type": "bounded_interval_baseline",
+    "max_observation_age_seconds": 60,
+    "assumption": "lower_bound and upper_bound are hard measurement bounds when supplied"
+  },
+  "safety_filter": {
+    "unknown_or_conflicting_evidence": "do_not_permit",
+    "permit_only_if_all_constraint_intervals_satisfy": true
+  },
+  "decision_policy": {
+    "type": "time_aware_heuristic_baseline",
+    "diagnostic_must_cover_all_unresolved_metrics": true,
+    "diagnostic_latency_must_not_exceed_remaining_budget": true,
+    "allow_prevalidated_alternative": true,
+    "allow_prevalidated_fallback": true,
+    "otherwise": "escalate"
+  },
+  "warning": "Transparent baseline configuration, not a validated safety policy or optimal decision rule."
+}

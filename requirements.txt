@@ -1,0 +1,4 @@
+# Install the project and development dependencies:
+-e .[dev]
+
+# Optional integrations are installed separately; see integrations/README.md.
