@@ -9,8 +9,8 @@ from infra_assurance.models import (
 class TimeAwareBaselinePolicy:
     """Heuristic baseline, not an optimal value-of-information policy.
 
-    Request diagnostics only when they cover all unresolved metrics and fit the
-    available decision-time budget.
+    Request diagnostics only when the unresolved metrics are explicit, the
+    diagnostic covers all of them, and it fits the available time budget.
     """
 
     def decide(self, assessment: SafetyAssessment, *, unresolved_metrics: set[str],
@@ -20,7 +20,7 @@ class TimeAwareBaselinePolicy:
         if remaining_time_ms < 0:
             raise ValueError("remaining_time_ms must be non-negative.")
 
-        if assessment.status == SafetyStatus.SATISFIED:
+        if assessment.status == SafetyStatus.SATISFIED and assessment.results:
             return AssuranceDecision(DecisionKind.PERMIT,
                 "All supplied outcome intervals satisfy configured constraints.",
                 remaining_time_ms=remaining_time_ms)
@@ -40,7 +40,9 @@ class TimeAwareBaselinePolicy:
 
         feasible = [
             d for d in diagnostics
-            if d.available and unresolved_metrics.issubset(d.covers_metrics)
+            if unresolved_metrics
+            and d.available
+            and unresolved_metrics.issubset(d.covers_metrics)
             and d.expected_latency_ms <= remaining_time_ms
         ]
         if feasible:

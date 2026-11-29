@@ -11,6 +11,10 @@ class IntervalSafetyFilter:
 
     def assess(self, outcome: OutcomeEnvelope,
                constraints: Sequence[SafetyConstraint]) -> SafetyAssessment:
+        if not constraints:
+            # An empty specification is not evidence that an action is safe.
+            return SafetyAssessment(SafetyStatus.UNKNOWN, ())
+
         results: list[ConstraintResult] = []
         for constraint in constraints:
             interval = outcome.metrics.get(constraint.metric)

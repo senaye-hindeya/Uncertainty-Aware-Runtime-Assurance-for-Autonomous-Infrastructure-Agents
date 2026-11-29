@@ -3,7 +3,7 @@ from datetime import datetime, timedelta, timezone
 from infra_assurance.decision.policy import TimeAwareBaselinePolicy
 from infra_assurance.models import (
     DecisionKind, DiagnosticOption, EstimateStatus, Interval, OutcomeEnvelope,
-    SafetyConstraint, SafetyStatus, TelemetryObservation,
+    SafetyAssessment, SafetyConstraint, SafetyStatus, TelemetryObservation,
 )
 from infra_assurance.safety.filter import IntervalSafetyFilter
 from infra_assurance.state.estimators import BoundedIntervalEstimator
@@ -57,6 +57,11 @@ def test_filter_satisfied_only_if_whole_interval_meets_constraint():
     assert result.status == SafetyStatus.SATISFIED
 
 
+def test_filter_does_not_treat_empty_specification_as_safe():
+    result = IntervalSafetyFilter().assess(OutcomeEnvelope({}), [])
+    assert result.status == SafetyStatus.UNKNOWN
+
+
 def test_policy_requests_diagnostic_only_within_time_budget():
     assessment = IntervalSafetyFilter().assess(
         OutcomeEnvelope({"availability": Interval(98.5, 99.5)}),
@@ -69,6 +74,17 @@ def test_policy_requests_diagnostic_only_within_time_budget():
         remaining_time_ms=2000,
     )
     assert decision.kind == DecisionKind.ACQUIRE_INFORMATION
+
+
+def test_policy_does_not_select_diagnostic_without_known_unresolved_metrics():
+    assessment = SafetyAssessment(SafetyStatus.UNKNOWN, ())
+    decision = TimeAwareBaselinePolicy().decide(
+        assessment,
+        unresolved_metrics=set(),
+        diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 100)],
+        remaining_time_ms=2000,
+    )
+    assert decision.kind == DecisionKind.ESCALATE
 
 
 def test_policy_escalates_if_diagnostic_misses_deadline_and_no_fallback():
