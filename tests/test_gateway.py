@@ -1,0 +1,52 @@
+import pytest
+
+from infra_assurance.environment.gateway import ExecutionGateway
+from infra_assurance.models import AssuranceDecision, DecisionKind, ProposedAction
+
+
+class RecordingEnvironment:
+    def __init__(self):
+        self.executed = []
+
+    def execute(self, action):
+        self.executed.append(action)
+
+
+def test_gateway_executes_action_bound_to_permit():
+    action = ProposedAction("action-1", "bounded_traffic_reroute")
+    decision = AssuranceDecision(
+        DecisionKind.PERMIT,
+        "Assessment satisfied.",
+        selected_id="action-1",
+    )
+    environment = RecordingEnvironment()
+
+    ExecutionGateway().execute(action, decision, environment)
+
+    assert environment.executed == [action]
+
+
+def test_gateway_rejects_permit_for_different_action():
+    action = ProposedAction("action-2", "isolate_degraded_path")
+    decision = AssuranceDecision(
+        DecisionKind.PERMIT,
+        "Assessment satisfied.",
+        selected_id="action-1",
+    )
+    environment = RecordingEnvironment()
+
+    with pytest.raises(PermissionError, match="not bound"):
+        ExecutionGateway().execute(action, decision, environment)
+
+    assert environment.executed == []
+
+
+def test_gateway_rejects_permit_without_action_binding():
+    action = ProposedAction("action-1", "bounded_traffic_reroute")
+    decision = AssuranceDecision(DecisionKind.PERMIT, "Unbound permit.")
+    environment = RecordingEnvironment()
+
+    with pytest.raises(PermissionError, match="not bound"):
+        ExecutionGateway().execute(action, decision, environment)
+
+    assert environment.executed == []
