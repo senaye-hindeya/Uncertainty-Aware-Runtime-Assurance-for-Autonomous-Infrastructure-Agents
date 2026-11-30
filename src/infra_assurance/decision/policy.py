@@ -15,14 +15,20 @@ class TimeAwareBaselinePolicy:
 
     def decide(self, assessment: SafetyAssessment, *, unresolved_metrics: set[str],
                diagnostics: Sequence[DiagnosticOption], remaining_time_ms: int,
+               proposed_action_id: str | None = None,
                safe_alternative_id: str | None = None,
                fallback_id: str | None = None) -> AssuranceDecision:
         if remaining_time_ms < 0:
             raise ValueError("remaining_time_ms must be non-negative.")
 
         if assessment.status == SafetyStatus.SATISFIED and assessment.results:
+            if not proposed_action_id:
+                return AssuranceDecision(DecisionKind.ESCALATE,
+                    "A permit must be bound to the specific proposed action.",
+                    remaining_time_ms=remaining_time_ms)
             return AssuranceDecision(DecisionKind.PERMIT,
                 "All supplied outcome intervals satisfy configured constraints.",
+                selected_id=proposed_action_id,
                 remaining_time_ms=remaining_time_ms)
 
         if assessment.status == SafetyStatus.VIOLATED:
