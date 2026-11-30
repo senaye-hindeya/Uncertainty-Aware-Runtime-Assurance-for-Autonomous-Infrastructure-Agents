@@ -9,4 +9,8 @@ class ExecutionGateway:
     def execute(self, action: ProposedAction, decision: AssuranceDecision, environment) -> None:
         if decision.kind != DecisionKind.PERMIT:
             raise PermissionError(f"Execution blocked by monitor decision: {decision.kind.value}")
+        if decision.selected_id != action.action_id:
+            raise PermissionError(
+                "Permit decision is not bound to the action being executed."
+            )
         environment.execute(action)
