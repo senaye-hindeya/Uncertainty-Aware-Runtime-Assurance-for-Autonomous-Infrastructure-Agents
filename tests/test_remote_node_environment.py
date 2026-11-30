@@ -37,7 +37,9 @@ def test_gateway_forwards_only_permit():
     env = RemoteNodeEnvironment()
     gateway = ExecutionGateway()
     action = ProposedAction("a", "bounded_traffic_reroute")
-    decision = AssuranceDecision(DecisionKind.PERMIT, "baseline test permit")
+    decision = AssuranceDecision(
+        DecisionKind.PERMIT, "baseline test permit", selected_id=action.action_id
+    )
     before = env.state.service_availability_pct
     gateway.execute(action, decision, env)
     assert env.state.service_availability_pct > before
