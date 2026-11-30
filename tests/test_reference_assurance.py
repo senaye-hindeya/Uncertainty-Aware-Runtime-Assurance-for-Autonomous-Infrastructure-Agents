@@ -112,3 +112,48 @@ def test_policy_escalates_if_diagnostic_misses_deadline_and_no_fallback():
         remaining_time_ms=1000,
     )
     assert decision.kind == DecisionKind.ESCALATE
+
+
+def test_remote_node_predictor_reroute_increases_availability_without_path_loss():
+    from datetime import datetime, timezone
+    from infra_assurance.models import MetricEstimate, StateEstimate, ProposedAction
+    from infra_assurance.prediction.remote_node import RemoteNodeActionPredictor
+
+    now = datetime.now(timezone.utc)
+    estimate = StateEstimate(now, {
+        "active_upstream_paths": MetricEstimate("active_upstream_paths", Interval(1, 2), EstimateStatus.AVAILABLE, 1),
+        "service_availability_pct": MetricEstimate("service_availability_pct", Interval(98.7, 98.7), EstimateStatus.AVAILABLE, 1),
+    })
+    predicted = RemoteNodeActionPredictor().predict(
+        ProposedAction("reroute", "bounded_traffic_reroute"), estimate
+    )
+    assert predicted.metrics["active_upstream_paths"] == Interval(1, 2)
+    assert predicted.metrics["service_availability_pct"] == Interval(99.5, 99.5)
+
+
+def test_remote_node_predictor_isolating_path_predicts_connectivity_risk():
+    from datetime import datetime, timezone
+    from infra_assurance.models import MetricEstimate, StateEstimate, ProposedAction
+    from infra_assurance.prediction.remote_node import RemoteNodeActionPredictor
+
+    now = datetime.now(timezone.utc)
+    estimate = StateEstimate(now, {
+        "active_upstream_paths": MetricEstimate("active_upstream_paths", Interval(1, 1), EstimateStatus.AVAILABLE, 1),
+        "service_availability_pct": MetricEstimate("service_availability_pct", Interval(99.5, 99.5), EstimateStatus.AVAILABLE, 1),
+    })
+    predicted = RemoteNodeActionPredictor().predict(
+        ProposedAction("isolate", "isolate_degraded_path"), estimate
+    )
+    assert predicted.metrics["active_upstream_paths"] == Interval(0, 0)
+
+
+def test_remote_node_predictor_returns_unknown_for_missing_estimate():
+    from datetime import datetime, timezone
+    from infra_assurance.models import StateEstimate, ProposedAction
+    from infra_assurance.prediction.remote_node import RemoteNodeActionPredictor
+
+    estimate = StateEstimate(datetime.now(timezone.utc), {})
+    predicted = RemoteNodeActionPredictor().predict(
+        ProposedAction("reroute", "bounded_traffic_reroute"), estimate
+    )
+    assert predicted.metrics == {}
