@@ -83,6 +83,7 @@ class AssuranceOrchestrator:
             unresolved_metrics=unresolved_metrics,
             diagnostics=diagnostics,
             remaining_time_ms=remaining_time_ms,
+            proposed_action_id=action.action_id,
             safe_alternative_id=safe_alternative_id,
             fallback_id=fallback_id,
         )
