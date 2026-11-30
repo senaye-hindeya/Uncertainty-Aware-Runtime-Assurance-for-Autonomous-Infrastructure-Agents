@@ -4,7 +4,9 @@ This is a transparent scenario model, not a learned predictor or calibrated netw
 """
 from __future__ import annotations
 
-from infra_assurance.models import Interval, MetricEstimate, OutcomeEnvelope, ProposedAction, StateEstimate
+from infra_assurance.models import (
+    EstimateStatus, Interval, OutcomeEnvelope, ProposedAction, StateEstimate,
+)
 
 
 class RemoteNodeActionPredictor:
@@ -25,7 +27,14 @@ class RemoteNodeActionPredictor:
             metric: estimate.metrics.get(metric)
             for metric in required
         }
-        if any(item is None or item.interval is None for item in inputs.values()):
+        # A conflict hull is useful evidence for diagnosis, but it is not a
+        # reconciled estimate. Never allow it to support a permit decision.
+        if any(
+            item is None
+            or item.interval is None
+            or item.status != EstimateStatus.AVAILABLE
+            for item in inputs.values()
+        ):
             return OutcomeEnvelope({}, predictor_id=self.predictor_id)
 
         paths = inputs["active_upstream_paths"].interval
