@@ -14,8 +14,9 @@ from infra_assurance.decision.policy import TimeAwareBaselinePolicy
 from infra_assurance.environment.gateway import ExecutionGateway
 from infra_assurance.environment.protocol import InfrastructureEnvironment
 from infra_assurance.models import (
-    AssuranceDecision, DiagnosticOption, OutcomeEnvelope, ProposedAction,
-    SafetyAssessment, SafetyConstraint, StateEstimate, TelemetryObservation,
+    AssuranceDecision, DecisionKind, DiagnosticOption, OutcomeEnvelope,
+    ProposedAction, SafetyAssessment, SafetyConstraint, StateEstimate,
+    TelemetryObservation,
 )
 from infra_assurance.prediction.interfaces import OutcomePredictor
 from infra_assurance.safety.filter import IntervalSafetyFilter
@@ -87,7 +88,7 @@ class AssuranceOrchestrator:
         )
 
         executed = False
-        if decision.kind.value == "permit":
+        if decision.kind == DecisionKind.PERMIT:
             if environment is None:
                 raise ValueError("An environment is required to execute a permitted action.")
             self.gateway.execute(action, decision, environment)
