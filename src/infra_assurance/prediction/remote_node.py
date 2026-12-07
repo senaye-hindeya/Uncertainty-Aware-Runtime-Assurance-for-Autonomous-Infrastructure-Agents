@@ -57,9 +57,11 @@ class RemoteNodeActionPredictor:
             return OutcomeEnvelope({}, predictor_id=self.predictor_id)
 
         return OutcomeEnvelope(
+            # These are post-action quantities. Keep them distinct from the
+            # current-state metrics consumed by the estimator.
             metrics={
-                "active_upstream_paths": predicted_paths,
-                "service_availability_pct": predicted_availability,
+                "active_upstream_paths_after": predicted_paths,
+                "service_availability_pct_after": predicted_availability,
             },
             predictor_id=self.predictor_id,
         )
