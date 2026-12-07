@@ -65,8 +65,8 @@ def test_orchestrator_does_not_execute_when_policy_escalates():
         observations,
         as_of=timestamp,
         constraints=[
-            SafetyConstraint("paths", "active_upstream_paths", "minimum", 1),
-            SafetyConstraint("availability", "service_availability_pct", "minimum", 99.0),
+            SafetyConstraint("paths", "active_upstream_paths_after", "minimum", 1),
+            SafetyConstraint("availability", "service_availability_pct_after", "minimum", 99.0),
         ],
         expected_metrics=["active_upstream_paths", "service_availability_pct"],
         unresolved_metrics=set(),
