@@ -153,7 +153,7 @@ def test_remote_node_predictor_isolating_path_predicts_connectivity_risk():
     predicted = RemoteNodeActionPredictor().predict(
         ProposedAction("isolate", "isolate_degraded_path"), estimate
     )
-    assert predicted.metrics["active_upstream_paths"] == Interval(0, 0)
+    assert predicted.metrics["active_upstream_paths_after"] == Interval(0, 0)
 
 
 def test_remote_node_predictor_returns_unknown_for_missing_estimate():
