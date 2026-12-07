@@ -35,14 +35,18 @@ def test_orchestrator_executes_only_when_assessment_permits():
         observations,
         as_of=timestamp,
         constraints=[
-            SafetyConstraint("paths", "active_upstream_paths", "minimum", 1),
-            SafetyConstraint("availability", "service_availability_pct", "minimum", 99.0),
+            SafetyConstraint("paths", "active_upstream_paths_after", "minimum", 1),
+            SafetyConstraint("availability", "service_availability_pct_after", "minimum", 99.0),
         ],
         expected_metrics=["active_upstream_paths", "service_availability_pct"],
         unresolved_metrics=set(),
         remaining_time_ms=1000,
         environment=env,
     )
+    assert set(run.prediction.metrics) == {
+        "active_upstream_paths_after",
+        "service_availability_pct_after",
+    }
     assert run.decision.kind == DecisionKind.PERMIT
     assert run.executed is True
     assert env.state.service_availability_pct > before
