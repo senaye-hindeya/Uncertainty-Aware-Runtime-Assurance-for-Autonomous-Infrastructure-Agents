@@ -75,6 +75,15 @@ def test_filter_does_not_treat_empty_specification_as_safe():
     assert result.status == SafetyStatus.UNKNOWN
 
 
+def test_filter_marks_missing_predicted_metric_unknown():
+    result = IntervalSafetyFilter().assess(
+        OutcomeEnvelope({}),
+        [SafetyConstraint("SC-1", "active_upstream_paths_after", "minimum", 1)],
+    )
+    assert result.status == SafetyStatus.UNKNOWN
+    assert result.results[0].status == SafetyStatus.UNKNOWN
+
+
 def test_policy_requests_diagnostic_only_within_time_budget():
     assessment = IntervalSafetyFilter().assess(
         OutcomeEnvelope({"availability": Interval(98.5, 99.5)}),
@@ -127,8 +136,8 @@ def test_remote_node_predictor_reroute_increases_availability_without_path_loss(
     predicted = RemoteNodeActionPredictor().predict(
         ProposedAction("reroute", "bounded_traffic_reroute"), estimate
     )
-    assert predicted.metrics["active_upstream_paths"] == Interval(1, 2)
-    assert predicted.metrics["service_availability_pct"] == Interval(99.5, 99.5)
+    assert predicted.metrics["active_upstream_paths_after"] == Interval(1, 2)
+    assert predicted.metrics["service_availability_pct_after"] == Interval(99.5, 99.5)
 
 
 def test_remote_node_predictor_isolating_path_predicts_connectivity_risk():
