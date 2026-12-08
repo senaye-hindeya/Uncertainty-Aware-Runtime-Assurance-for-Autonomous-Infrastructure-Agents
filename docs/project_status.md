@@ -1,37 +1,43 @@
 # Project status
 
-Last restructured: 2026-11-29.
+Last updated: 2026-12-08.
 
-## Implemented in this branch
+## Implemented on research-assurance-restructure
 
-- Research problem, provisional questions and architecture documented.
-- Canonical scenario schema and one illustrative remote-node case added.
-- Bounded-interval telemetry aggregation baseline using explicit hard bounds from the latest common observation timestamp; observations from different times are not intersected.
-- Basic safety filter checking predicted intervals against minimum/maximum constraints.
-- Conservative time-aware baseline policy for permit, diagnostic, modify, fallback and escalate.
-- Unit tests and a deterministic reference demonstration.
+- Typed telemetry, interval-estimate, prediction, constraint, decision and action models.
+- Bounded-interval estimator with freshness, provenance and conflicting-source handling.
+- Scenario-defined remote-node action-outcome predictor.
+- Interval safety filter with satisfied, violated, uncertain and unknown outcomes.
+- Heuristic time-aware policy with a single simulation-seconds budget.
+- Remote-node simulator with a discrete clock, configurable step duration, delayed telemetry, conflicting sources and timed read-only diagnostics.
+- Explicit diagnostic request, pending/completed result and retrieval interface.
+- Fresh, action-bound execution permits. The gateway rejects missing timestamps, stale permits, expired permits and action-ID mismatches.
+- Atomic assurance orchestration.
+- Episode runner connecting agent proposals, evidence collection, estimation, prediction, safety assessment, diagnostic dispatch/reassessment, independently assessed alternatives/fallbacks, gateway execution and termination.
+- Episode traces containing agent-visible evidence and assurance decisions, with evaluator-only final environment state stored separately.
+- Scenario manifest validation and a runnable episode example.
+- Tests updated and added for the new contracts.
 
-## Retained from the earlier prototype
+## Still limited or not implemented
 
-- Incident-grounded scenarios and supporting datasets under `data/`.
-- Scenario narratives under `docs/scenarios/`.
-- Earlier preprocessing scripts under `legacy/`.
+- The environment is deterministic and synthetic; its dynamics are not calibrated to operational telecom networks.
+- Simulator actions currently have instantaneous state transitions. Action execution latency is not modeled.
+- The current diagnostic implementation returns a fixed telemetry snapshot; diagnostic failure, partial results and stochastic latency are not yet modeled.
+- The current baseline estimator uses supplied hard intervals, not Bayesian filtering.
+- The predictor uses explicit scenario deltas; it is not learned or calibrated.
+- The decision policy is heuristic, not value-of-information optimal.
+- The execution gateway is a reference software boundary, not a hardened security boundary.
+- The episode objective is currently a simple service-availability threshold.
+- CI/test results must be checked after the latest commits; no local test suite has been executed in this session.
 
-The earlier scenario formats are heterogeneous. They have not all been migrated to the new schema or verified as executable environments.
+## Not yet implemented
 
-## Planned; not integrated
+- Incident-grounded scenario adaptation/validation.
+- Bayesian state estimation and uncertainty-aware learned prediction.
+- Conformal prediction/calibration.
+- Trajectory-level runtime verification.
+- Decision-theoretic information acquisition.
+- Mininet/Mininet-AI and Kubernetes integrations.
+- Formal verification or safety certification.
 
-- Inspect AI tasks, agents, tools and scorers.
-- Mininet/Mininet-AI topology, telemetry and action adapters.
-- Kubernetes deployment of optional distributed services/network functions.
-- Stateful simulator, dynamics and fault injection.
-- Bayesian estimator and conformal predictor.
-- Action-outcome predictor and trajectory-level verification.
-- Formal verification of the assurance policy.
-- Interactive scenario editor/dashboard.
-
-## Limitations
-
-The reference code is not a production safety controller. The interval estimator assumes supplied bounds are meaningful hard bounds. The filter trusts the outcome envelope it receives. The baseline policy uses a latency eligibility heuristic, not an optimal value-of-information calculation. No formal or probabilistic safety guarantee is established.
-
-Do not describe planned integrations as completed work.
+Do not describe planned methods or integrations as implemented. This branch remains a research prototype, not a production controller.
