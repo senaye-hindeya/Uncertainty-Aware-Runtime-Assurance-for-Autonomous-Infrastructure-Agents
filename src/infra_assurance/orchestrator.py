@@ -1,8 +1,7 @@
-"""Single-step orchestration of the reference assurance pipeline.
+"""Single-proposal assurance orchestration.
 
-This connects existing baseline components; it is not a complete agent loop.
-Diagnostics and alternative/fallback execution are deliberately not dispatched
-automatically in this first version.
+Episode-level sequencing is implemented separately in episode.py. This module
+keeps the atomic assess-and-authorize operation small and auditable.
 """
 from __future__ import annotations
 
@@ -25,8 +24,6 @@ from infra_assurance.state.estimators import StateEstimator
 
 @dataclass(frozen=True)
 class AssuranceRun:
-    """Trace of one proposal through the monitor, before/after gateway execution."""
-
     action: ProposedAction
     estimate: StateEstimate
     prediction: OutcomeEnvelope
@@ -36,15 +33,11 @@ class AssuranceRun:
 
 
 class AssuranceOrchestrator:
-    """Connect estimator, predictor, filter, policy and gateway for one proposal."""
+    """Connect estimation, prediction, filtering, policy and execution gateway."""
 
     def __init__(
-        self,
-        *,
-        estimator: StateEstimator,
-        predictor: OutcomePredictor,
-        safety_filter: IntervalSafetyFilter,
-        policy: TimeAwareBaselinePolicy,
+        self, *, estimator: StateEstimator, predictor: OutcomePredictor,
+        safety_filter: IntervalSafetyFilter, policy: TimeAwareBaselinePolicy,
         gateway: ExecutionGateway,
     ) -> None:
         self.estimator = estimator
@@ -63,29 +56,29 @@ class AssuranceOrchestrator:
         expected_metrics: Sequence[str],
         unresolved_metrics: set[str],
         diagnostics: Sequence[DiagnosticOption] = (),
-        remaining_time_ms: int,
+        remaining_time_seconds: float,
         environment: InfrastructureEnvironment | None = None,
         safe_alternative_id: str | None = None,
         fallback_id: str | None = None,
     ) -> AssuranceRun:
-        """Assess a proposal and dispatch it only if the policy returns PERMIT.
-
-        This intentionally does not execute diagnostics, modifications, or
-        fallbacks. Those decisions are returned for a future explicit dispatcher.
-        """
         estimate = self.estimator.estimate(
             observations, as_of=as_of, expected_metrics=expected_metrics
         )
         prediction = self.predictor.predict(action, estimate)
         assessment = self.safety_filter.assess(prediction, constraints)
+        now_seconds = (
+            None if environment is None
+            else environment.simulation_time_seconds
+        )
         decision = self.policy.decide(
             assessment,
             unresolved_metrics=unresolved_metrics,
             diagnostics=diagnostics,
-            remaining_time_ms=remaining_time_ms,
+            remaining_time_seconds=remaining_time_seconds,
             proposed_action_id=action.action_id,
             safe_alternative_id=safe_alternative_id,
             fallback_id=fallback_id,
+            now_seconds=now_seconds,
         )
 
         executed = False
