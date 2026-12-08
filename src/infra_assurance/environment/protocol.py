@@ -1,6 +1,7 @@
-"""Framework-independent interface for a stateful infrastructure environment."""
+"""Framework-independent interface for a timed infrastructure environment."""
 from __future__ import annotations
 
+from datetime import datetime
 from typing import Protocol, Sequence
 
 from infra_assurance.models import ProposedAction, TelemetryObservation
@@ -10,6 +11,15 @@ class InfrastructureEnvironment(Protocol):
     @property
     def simulation_time_seconds(self) -> float:
         """Current simulation clock, in seconds."""
+    @property
+    def simulation_datetime(self) -> datetime:
+        """UTC timestamp corresponding to the simulation clock."""
+    @property
+    def state_revision(self) -> int:
+        """Monotonic revision invalidating permits after state changes."""
+    @property
+    def step_duration_seconds(self) -> float:
+        """Duration advanced by one discrete simulator step."""
     @property
     def diagnostic_latency_seconds(self) -> float:
         """Configured read-only diagnostic latency, in seconds."""
