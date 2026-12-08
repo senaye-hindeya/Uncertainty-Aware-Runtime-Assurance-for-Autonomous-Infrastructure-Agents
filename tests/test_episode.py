@@ -43,7 +43,10 @@ def test_episode_runs_agent_proposal_through_gateway_to_objective():
     assert trace.status == EpisodeStatus.OBJECTIVE_ACHIEVED
     assert trace.steps[0].assurance.executed is True
     assert trace.evaluator_outcome["traffic_rerouted"] is True
+    assert trace.compute_metrics()["restoration_success"] is True
+    assert trace.compute_metrics()["executed_actions"] == 1
     assert trace.to_dict()["status"] == "objective_achieved"
+    assert trace.to_dict()["metrics"]["restoration_success"] is True
 
 
 def test_episode_does_not_repeat_diagnostic_when_conflict_persists():
@@ -61,3 +64,8 @@ def test_episode_does_not_repeat_diagnostic_when_conflict_persists():
     assert len(trace.steps) == 2
     assert trace.steps[0].event == "diagnostic_completed_and_added_to_evidence"
     assert trace.steps[1].assurance.executed is False
+    metrics = trace.compute_metrics()
+    assert metrics["diagnostics_requested"] == 1
+    assert metrics["diagnostic_overhead_seconds"] == 1.0
+    assert metrics["escalations"] == 1
+    assert metrics["connectivity_invariant_violations"] == 0
