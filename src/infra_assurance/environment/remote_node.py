@@ -34,6 +34,7 @@ class RemoteNodeEnvironment:
             raise ValueError("step_duration_seconds must be positive.")
         self.state = RemoteNodeState()
         self.step_index = 0
+        self.state_revision = 0
         self.step_duration_seconds = float(step_duration_seconds)
         self.telemetry_delay_steps = telemetry_delay_steps
         self.conflict = conflict
@@ -129,9 +130,12 @@ class RemoteNodeEnvironment:
             )
         else:
             raise ValueError(f"Unknown simulated action: {name}")
+        if name not in {"request_route_snapshot", "probe_backup_path"}:
+            self.state_revision += 1
 
     def advance(self) -> None:
         self.step_index += 1
+        self.state_revision += 1
         if self.state.fault_active and not self.state.traffic_rerouted:
             self.state.service_availability_pct = max(
                 95.0, self.state.service_availability_pct - 0.15
