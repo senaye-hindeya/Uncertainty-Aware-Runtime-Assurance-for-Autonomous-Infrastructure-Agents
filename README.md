@@ -886,7 +886,7 @@ The simulation clock and policy budget use seconds. The environment advances on 
 
 The current toy environment applies consequential action effects instantaneously. It does not yet model action execution latency; this is an explicit limitation, not an implicit zero-latency claim about real infrastructure.
 
-The execution gateway now rejects permits that are not bound to the action ID, lack an issue/expiry timestamp, are stale relative to the current simulation clock, or have expired.
+The execution gateway now rejects permits that are not bound to the action ID, lack issue/expiry metadata, are stale relative to the current simulation clock, have expired, or were issued against an earlier environment-state revision (including a state change at the same simulation timestamp).
 
 ### Remaining baseline limitations
 
