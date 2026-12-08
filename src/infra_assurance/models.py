@@ -141,3 +141,4 @@ class AssuranceDecision:
     remaining_time_seconds: float | None = None
     issued_at_seconds: float | None = None
     valid_until_seconds: float | None = None
+    issued_at_revision: int | None = None
