@@ -11,7 +11,7 @@ Last updated: 2026-12-08.
 - Heuristic time-aware policy with a single simulation-seconds budget.
 - Remote-node simulator with a discrete clock, configurable step duration, delayed telemetry, conflicting sources and timed read-only diagnostics.
 - Explicit diagnostic request, pending/completed result and retrieval interface.
-- Fresh, action-bound execution permits. The gateway rejects missing timestamps, stale permits, expired permits and action-ID mismatches.
+- Fresh, action-bound execution permits. The gateway rejects missing timestamps, stale/expired permits, action-ID mismatches and permits issued against an earlier environment-state revision.
 - Atomic assurance orchestration.
 - Episode runner connecting agent proposals, evidence collection, estimation, prediction, safety assessment, diagnostic dispatch/reassessment, independently assessed alternatives/fallbacks, gateway execution and termination.
 - Episode traces containing agent-visible evidence and assurance decisions, with evaluator-only final environment state stored separately.
