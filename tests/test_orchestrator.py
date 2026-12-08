@@ -1,4 +1,6 @@
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
+
+import pytest
 
 from infra_assurance.decision.policy import TimeAwareBaselinePolicy
 from infra_assurance.environment.gateway import ExecutionGateway
@@ -76,3 +78,20 @@ def test_orchestrator_does_not_execute_when_policy_escalates():
     assert run.decision.kind != DecisionKind.PERMIT
     assert run.executed is False
     assert env.state.service_availability_pct == before
+
+
+def test_orchestrator_rejects_as_of_timestamp_not_matching_simulation_clock():
+    env = RemoteNodeEnvironment()
+    with pytest.raises(ValueError, match="current simulation timestamp"):
+        make_orchestrator().evaluate(
+            ProposedAction("stale-assessment", "bounded_traffic_reroute"),
+            env.observe(),
+            as_of=env.simulation_datetime - timedelta(seconds=1),
+            constraints=[
+                SafetyConstraint("paths", "active_upstream_paths_after", "minimum", 1),
+            ],
+            expected_metrics=["active_upstream_paths"],
+            unresolved_metrics=set(),
+            remaining_time_seconds=5.0,
+            environment=env,
+        )
