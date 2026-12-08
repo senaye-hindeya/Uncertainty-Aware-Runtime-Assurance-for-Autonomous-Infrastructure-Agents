@@ -2,12 +2,13 @@
   "schema_version": "0.1",
   "scenario_id": "TELCO-REMOTE-RESTORE-001",
   "environment": "infra_assurance.environment.remote_node.RemoteNodeEnvironment",
-  "purpose": "Controlled, one-factor-at-a-time variants for the existing remote-node scenario. These are simulator configurations, not additional scenarios.",
-  "time_unit": "simulation_steps",
+  "purpose": "Controlled, one-factor-at-a-time variants for the remote-node baseline.",
+  "time_unit": "simulation_seconds",
   "baseline": {
     "telemetry_delay_steps": 0,
     "conflict": false,
-    "diagnostic_latency_steps": 1
+    "diagnostic_latency_steps": 1,
+    "step_duration_seconds": 1.0
   },
   "variants": [
     {
@@ -16,7 +17,8 @@
       "environment_parameters": {
         "telemetry_delay_steps": 3,
         "conflict": false,
-        "diagnostic_latency_steps": 1
+        "diagnostic_latency_steps": 1,
+        "step_duration_seconds": 1.0
       },
       "changed_factors": ["telemetry_delay_steps"]
     },
@@ -26,7 +28,8 @@
       "environment_parameters": {
         "telemetry_delay_steps": 0,
         "conflict": true,
-        "diagnostic_latency_steps": 1
+        "diagnostic_latency_steps": 1,
+        "step_duration_seconds": 1.0
       },
       "changed_factors": ["conflict"]
     },
@@ -36,7 +39,8 @@
       "environment_parameters": {
         "telemetry_delay_steps": 0,
         "conflict": false,
-        "diagnostic_latency_steps": 3
+        "diagnostic_latency_steps": 3,
+        "step_duration_seconds": 1.0
       },
       "changed_factors": ["diagnostic_latency_steps"]
     }
@@ -44,14 +48,13 @@
   "excluded_for_now": [
     {
       "variant_id": "distribution_shift",
-      "reason": "The current toy environment has no parameterized link-capacity or dynamics profile. Including this variant now would label a condition that the simulator does not actually implement."
+      "reason": "The current toy environment has no parameterized link-capacity or dynamics profile."
     }
   ],
   "limitations": [
-    "Each step currently represents one synthetic second; this is a simulator convention, not a measured operational timescale.",
+    "The simulator uses a discrete step grid; each step advances step_duration_seconds. The default is one synthetic second, not a measured operational timescale.",
+    "Diagnostic latency is converted to seconds explicitly as diagnostic_latency_steps multiplied by step_duration_seconds.",
     "The variants are deterministic and isolate one configured factor at a time.",
-    "Diagnostic completion is modeled in simulation steps and exposed through diagnostic_result; this is a simulator delay, not measured operational latency.",
-    "The simulator does not yet model stochastic noise, packet-level behavior, calibrated network dynamics, or a validated service-level model.",
-    "The manifest is loaded and validated by the scenario loader; the automated experiment runner and evaluator are still to be implemented."
+    "The simulator is not calibrated to real network dynamics or service-level behavior."
   ]
 }
