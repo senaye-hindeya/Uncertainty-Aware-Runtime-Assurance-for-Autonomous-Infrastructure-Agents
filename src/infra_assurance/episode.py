@@ -91,6 +91,7 @@ def run_episode(
         for diagnostic_id in diagnostic_actions
     )
     diagnostic_observations: list[TelemetryObservation] = []
+    requested_diagnostics: set[str] = set()
     steps: list[EpisodeStep] = []
     queued_action: ProposedAction | None = None
     attempted_alternatives: set[str] = set()
@@ -131,7 +132,8 @@ def run_episode(
         run = orchestrator.evaluate(
             action, observations, as_of=environment.simulation_datetime,
             constraints=constraints, expected_metrics=expected_metrics,
-            unresolved_metrics=unresolved, diagnostics=diagnostic_options,
+            unresolved_metrics=unresolved,
+            diagnostics=tuple(o for o in diagnostic_options if o.diagnostic_id not in requested_diagnostics),
             remaining_time_seconds=remaining, environment=environment,
             safe_alternative_id=alternative_id, fallback_id=fallback_id,
         )
@@ -144,6 +146,7 @@ def run_episode(
                 steps.append(EpisodeStep(now, observations, run,
                                          "selected diagnostic is not configured"))
                 break
+            requested_diagnostics.add(diagnostic.action_id)
             environment.request_diagnostic(diagnostic)
             event = "diagnostic_dispatched"
             while environment.diagnostic_pending(diagnostic.action_id):
@@ -158,10 +161,10 @@ def run_episode(
                 diagnostic_observations.extend(result)
                 event = "diagnostic_completed_and_added_to_evidence"
             else:
-                event = "diagnostic_pending_at_deadline"
+                event = "diagnostic_pending_when_no_further_step_fits_deadline"
             steps.append(EpisodeStep(environment.simulation_time_seconds,
                                      observations, run, event))
-            if environment.simulation_time_seconds >= deadline_seconds:
+            if result is None or environment.simulation_time_seconds >= deadline_seconds:
                 status = EpisodeStatus.DEADLINE_REACHED
                 break
             continue
