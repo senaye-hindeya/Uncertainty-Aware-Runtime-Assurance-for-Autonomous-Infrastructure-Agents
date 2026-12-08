@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from datetime import datetime, timezone
+from datetime import datetime
 from enum import Enum
 from typing import Mapping, Sequence
 
@@ -79,6 +79,11 @@ def run_episode(
         raise ValueError("deadline_seconds must be later than the current simulation time.")
     if max_iterations <= 0:
         raise ValueError("max_iterations must be positive.")
+    if any(key != action.action_id for key, action in diagnostic_actions.items()):
+        raise ValueError("Diagnostic mapping keys must match each action_id.")
+    if any(action.name not in {"request_route_snapshot", "probe_backup_path"}
+           for action in diagnostic_actions.values()):
+        raise ValueError("Only read-only diagnostic actions may be configured.")
 
     started = environment.simulation_time_seconds
     alternatives = dict(alternative_actions or {})
