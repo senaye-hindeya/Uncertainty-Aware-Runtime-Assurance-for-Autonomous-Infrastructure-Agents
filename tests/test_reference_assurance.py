@@ -92,8 +92,8 @@ def test_policy_requests_diagnostic_only_within_time_budget():
     decision = TimeAwareBaselinePolicy().decide(
         assessment,
         unresolved_metrics={"availability"},
-        diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 1200)],
-        remaining_time_ms=2000,
+        diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 1.2)],
+        remaining_time_seconds=2.0,
     )
     assert decision.kind == DecisionKind.ACQUIRE_INFORMATION
 
@@ -103,7 +103,7 @@ def test_policy_does_not_select_diagnostic_without_known_unresolved_metrics():
     decision = TimeAwareBaselinePolicy().decide(
         assessment,
         unresolved_metrics=set(),
-        diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 100)],
+        diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 0.1)],
         remaining_time_ms=2000,
     )
     assert decision.kind == DecisionKind.ESCALATE
@@ -117,8 +117,8 @@ def test_policy_escalates_if_diagnostic_misses_deadline_and_no_fallback():
     decision = TimeAwareBaselinePolicy().decide(
         assessment,
         unresolved_metrics={"availability"},
-        diagnostics=[DiagnosticOption("slow_probe", frozenset({"availability"}), 3000)],
-        remaining_time_ms=1000,
+        diagnostics=[DiagnosticOption("slow_probe", frozenset({"availability"}), 3.0)],
+        remaining_time_seconds=1.0,
     )
     assert decision.kind == DecisionKind.ESCALATE
 
