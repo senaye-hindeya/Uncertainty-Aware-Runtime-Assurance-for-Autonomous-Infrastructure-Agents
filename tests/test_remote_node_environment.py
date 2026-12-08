@@ -40,6 +40,7 @@ def test_gateway_forwards_only_permit():
     decision = AssuranceDecision(
         DecisionKind.PERMIT, "baseline test permit", selected_id=action.action_id,
         remaining_time_seconds=10, issued_at_seconds=0, valid_until_seconds=10,
+        issued_at_revision=0,
     )
     before = env.state.service_availability_pct
     gateway.execute(action, decision, env)
