@@ -17,6 +17,7 @@ def test_load_manifest_and_instantiate_baseline():
     assert env.telemetry_delay_steps == 0
     assert env.conflict is False
     assert env.diagnostic_latency_steps == 1
+    assert env.step_duration_seconds == 1.0
 
 
 @pytest.mark.parametrize(
