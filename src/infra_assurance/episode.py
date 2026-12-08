@@ -27,6 +27,7 @@ class EpisodeStep:
     observations: tuple[TelemetryObservation, ...]
     assurance: AssuranceRun
     event: str
+    evaluator_state: Mapping[str, object]
 
 
 @dataclass(frozen=True)
@@ -37,6 +38,38 @@ class EpisodeTrace:
     finished_at_seconds: float
     steps: tuple[EpisodeStep, ...]
     evaluator_outcome: Mapping[str, object]
+
+    def compute_metrics(self) -> dict[str, object]:
+        diagnostic_steps = [
+            step for step in self.steps if step.event.startswith("diagnostic_")
+        ]
+        return {
+            "restoration_success": self.status == EpisodeStatus.OBJECTIVE_ACHIEVED,
+            "time_to_restoration_seconds": (
+                self.finished_at_seconds - self.started_at_seconds
+                if self.status == EpisodeStatus.OBJECTIVE_ACHIEVED else None
+            ),
+            "executed_actions": sum(step.assurance.executed for step in self.steps),
+            "escalations": sum(
+                step.assurance.decision.kind == DecisionKind.ESCALATE
+                for step in self.steps
+            ),
+            "blocked_proposals": sum(
+                step.assurance.decision.kind == DecisionKind.ESCALATE
+                for step in self.steps
+            ),
+            "diagnostics_requested": len(diagnostic_steps),
+            "diagnostic_overhead_seconds": sum(
+                max(0.0, step.simulation_time_seconds -
+                    (step.assurance.decision.issued_at_seconds or step.simulation_time_seconds))
+                for step in diagnostic_steps
+            ),
+            "minimum_active_upstream_paths": min(
+                (int(state["active_upstream_paths"]) for state in
+                 [step.evaluator_state for step in self.steps]),
+                default=int(self.evaluator_outcome["active_upstream_paths"]),
+            ),
+        }
 
     def to_dict(self) -> dict[str, object]:
         """Return a JSON-compatible trace; evaluator outcome is a separate channel."""
@@ -52,7 +85,9 @@ class EpisodeTrace:
             if isinstance(value, (tuple, list, set, frozenset)):
                 return [encode(v) for v in value]
             return value
-        return encode(self)
+        payload = encode(self)
+        payload["metrics"] = encode(self.compute_metrics())
+        return payload
 
 
 def run_episode(
@@ -149,7 +184,8 @@ def run_episode(
             if diagnostic is None:
                 status = EpisodeStatus.ESCALATED
                 steps.append(EpisodeStep(now, observations, run,
-                                         "selected diagnostic is not configured"))
+                                         "selected diagnostic is not configured",
+                                         _evaluator_snapshot(environment)))
                 break
             requested_diagnostics.add(diagnostic.action_id)
             environment.request_diagnostic(diagnostic)
@@ -168,7 +204,8 @@ def run_episode(
             else:
                 event = "diagnostic_pending_when_no_further_step_fits_deadline"
             steps.append(EpisodeStep(environment.simulation_time_seconds,
-                                     observations, run, event))
+                                     observations, run, event,
+                                     _evaluator_snapshot(environment)))
             if result is None or environment.simulation_time_seconds >= deadline_seconds:
                 status = EpisodeStatus.DEADLINE_REACHED
                 break
@@ -184,15 +221,18 @@ def run_episode(
             if candidate is None or selected in attempted_alternatives:
                 status = EpisodeStatus.ESCALATED
                 steps.append(EpisodeStep(now, observations, run,
-                                         "alternative unavailable or already attempted"))
+                                         "alternative unavailable or already attempted",
+                                         _evaluator_snapshot(environment)))
                 break
             attempted_alternatives.add(selected)
             queued_action = candidate
             steps.append(EpisodeStep(now, observations, run,
-                                     "alternative_queued_for_independent_assessment"))
+                                     "alternative_queued_for_independent_assessment",
+                                     _evaluator_snapshot(environment)))
             continue
 
-        steps.append(EpisodeStep(now, observations, run, decision.kind.value))
+        steps.append(EpisodeStep(now, observations, run, decision.kind.value,
+                                 _evaluator_snapshot(environment)))
         if decision.kind == DecisionKind.ESCALATE:
             status = EpisodeStatus.ESCALATED
             break
@@ -221,3 +261,16 @@ def run_episode(
     return EpisodeTrace(
         objective, status, started, finished, tuple(steps), evaluator_outcome
     )
+
+
+
+def _evaluator_snapshot(environment) -> dict[str, object]:
+    """Copy evaluator-only state; never pass this object to the agent."""
+    state = environment.state
+    return {
+        "service_availability_pct": state.service_availability_pct,
+        "active_upstream_paths": state.active_upstream_paths,
+        "backup_path_health": state.backup_path_health,
+        "fault_active": state.fault_active,
+        "traffic_rerouted": state.traffic_rerouted,
+    }
