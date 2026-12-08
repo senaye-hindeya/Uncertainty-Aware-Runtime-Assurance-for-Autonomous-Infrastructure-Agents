@@ -1,0 +1,25 @@
+{
+  "simulation_time": {
+    "unit": "seconds",
+    "step_duration_configured_in_scenario_manifest": true,
+    "wall_clock_time_is_separate": true,
+    "diagnostic_latency_conversion": "diagnostic_latency_steps * step_duration_seconds"
+  },
+  "estimator": {
+    "type": "bounded_interval_baseline",
+    "max_observation_age_seconds": 60,
+    "assumption": "lower_bound and upper_bound are hard measurement bounds when supplied"
+  },
+  "safety_filter": {
+    "unknown_or_conflicting_evidence": "do_not_permit",
+    "permit_only_if_all_constraint_intervals_satisfy": true
+  },
+  "decision_policy": {
+    "type": "time_aware_heuristic_baseline",
+    "diagnostic_must_cover_all_unresolved_metrics": true,
+    "diagnostic_latency_must_not_exceed_remaining_budget": true,
+    "alternatives_and_fallbacks_require_independent_assessment": true,
+    "otherwise": "escalate"
+  },
+  "warning": "Transparent research baseline, not a validated safety policy or optimal decision rule."
+}
