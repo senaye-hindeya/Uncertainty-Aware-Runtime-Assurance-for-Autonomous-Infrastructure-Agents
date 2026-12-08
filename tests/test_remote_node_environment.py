@@ -105,3 +105,17 @@ def test_duplicate_diagnostic_id_is_rejected():
         pass
     else:
         raise AssertionError("Duplicate diagnostic IDs must be rejected.")
+
+
+def test_diagnostic_latency_uses_explicit_step_duration_seconds():
+    env = RemoteNodeEnvironment(
+        diagnostic_latency_steps=2, step_duration_seconds=0.5
+    )
+    assert env.diagnostic_latency_seconds == 1.0
+    diagnostic = ProposedAction("half-second-grid", "request_route_snapshot")
+    env.request_diagnostic(diagnostic)
+    env.advance()
+    assert env.diagnostic_pending(diagnostic.action_id)
+    env.advance()
+    assert env.diagnostic_result(diagnostic.action_id) is not None
+    assert env.simulation_time_seconds == 1.0
