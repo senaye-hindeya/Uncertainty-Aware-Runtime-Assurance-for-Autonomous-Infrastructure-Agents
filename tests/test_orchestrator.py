@@ -70,7 +70,7 @@ def test_orchestrator_does_not_execute_when_policy_escalates():
         ],
         expected_metrics=["active_upstream_paths", "service_availability_pct"],
         unresolved_metrics=set(),
-        remaining_time_ms=1000,
+        remaining_time_seconds=1.0,
         environment=env,
     )
     assert run.decision.kind != DecisionKind.PERMIT
