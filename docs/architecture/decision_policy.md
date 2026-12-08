@@ -15,7 +15,7 @@ Proposed action; state estimate and provenance; predicted outcome envelope; cons
 ## Baseline decision logic
 
 - Permit only when every supplied constraint is satisfied by the entire predicted interval.
-- A permit is bound to one action ID and the simulation-time instant at which it was issued. The gateway rejects unbound, stale or expired permits.
+- A permit is bound to one action ID, the simulation-time instant at which it was issued, and the environment state revision used for assessment. The gateway rejects unbound, stale or expired permits, including permits invalidated by a state change that occurs without advancing simulation time.
 - If a constraint is definitely violated, select a candidate alternative or fallback. The episode runner sends that action through the complete estimator, predictor, filter and policy path before execution; the policy label alone does not authorise it.
 - If a constraint is uncertain or unknown, request a diagnostic only when it covers all unresolved metrics and its expected latency fits the remaining simulation-time budget.
 - Diagnostics are read-only requests. The episode runner dispatches them, advances the deterministic simulator until completion or the deadline, validates completion through the environment interface, adds the returned observations to the evidence set and reassesses.
