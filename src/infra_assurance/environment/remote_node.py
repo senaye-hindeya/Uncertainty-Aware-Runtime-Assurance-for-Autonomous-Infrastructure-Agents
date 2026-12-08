@@ -68,17 +68,17 @@ class RemoteNodeEnvironment:
         observed_at = _step_time(timestamp_step * self.step_duration_seconds)
         observations = [
             TelemetryObservation("active_upstream_paths", snapshot["active_upstream_paths"],
-                                 observed_at, "sim_route_monitor", 0, 2),
+                                 observed_at, "sim_route_monitor"),
             TelemetryObservation("backup_path_health", snapshot["backup_path_health"],
-                                 observed_at, "sim_backup_probe", 0, 1),
+                                 observed_at, "sim_backup_probe"),
             TelemetryObservation("service_availability_pct",
                                  snapshot["service_availability_pct"],
-                                 observed_at, "sim_service_probe", 0, 100),
+                                 observed_at, "sim_service_probe"),
         ]
         if self.conflict:
             observations.append(TelemetryObservation(
                 "active_upstream_paths", max(0, snapshot["active_upstream_paths"] - 1),
-                observed_at, "sim_conflicting_monitor", 0, 2,
+                observed_at, "sim_conflicting_monitor",
             ))
         return tuple(observations)
 
