@@ -40,7 +40,7 @@ def test_orchestrator_executes_only_when_assessment_permits():
         ],
         expected_metrics=["active_upstream_paths", "service_availability_pct"],
         unresolved_metrics=set(),
-        remaining_time_ms=1000,
+        remaining_time_seconds=1.0,
         environment=env,
     )
     assert set(run.prediction.metrics) == {
