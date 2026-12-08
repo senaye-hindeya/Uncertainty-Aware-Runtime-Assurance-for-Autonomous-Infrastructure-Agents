@@ -870,3 +870,26 @@ The project should report negative results, unsafe trajectories, unnecessary int
 The immediate engineering priority is to complete the **diagnostic dispatch and reassessment loop** in the reference implementation. Once that works end to end, implement the episode runner, trace recording and metrics for Experiment 1. Only then should the project add Bayesian state estimation and conformal outcome prediction, so their effect can be measured against a working deterministic baseline.
 
 The project is developed on the `research-assurance-restructure` branch. The draft pull request remains unmerged; development should continue on the branch until the changes are ready for review.
+
+
+---
+
+## Baseline implementation update — 8 December 2026
+
+The baseline has progressed beyond the original single-proposal scaffold. The branch now includes a deterministic episode runner in `src/infra_assurance/episode.py` and an executable example in `examples/run_remote_node_episode.py`.
+
+The implemented episode path connects agent proposals, observation collection, bounded-interval state estimation, action-outcome prediction, interval constraint assessment, policy decisions, read-only diagnostic dispatch, diagnostic-result incorporation and reassessment, independently assessed alternatives/fallbacks, gateway-authorised consequential actions, and episode termination. The trace separates agent-visible observations and assurance decisions from evaluator-only final simulator state.
+
+### Shared simulation-time contract
+
+The simulation clock and policy budget use seconds. The environment advances on a discrete grid, where each step advances the configured `step_duration_seconds` (default 1.0). Diagnostic latency is explicitly calculated as `diagnostic_latency_steps * step_duration_seconds`. Telemetry timestamps use the same simulation clock. Wall-clock execution time is separate.
+
+The current toy environment applies consequential action effects instantaneously. It does not yet model action execution latency; this is an explicit limitation, not an implicit zero-latency claim about real infrastructure.
+
+The execution gateway now rejects permits that are not bound to the action ID, lack an issue/expiry timestamp, are stale relative to the current simulation clock, or have expired.
+
+### Remaining baseline limitations
+
+The environment remains deterministic and synthetic. Diagnostics do not yet model stochastic failures or partial responses. The episode objective is currently a service-availability threshold. The gateway is a reference software boundary, not a security-hardened control plane. No formal or probabilistic safety guarantee is established.
+
+The new and updated tests have been committed, but the latest branch commits have not yet produced a visible GitHub Actions workflow run, and the test suite has not been executed locally in this session. Do not interpret committed tests as passed tests.
