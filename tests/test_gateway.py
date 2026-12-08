@@ -52,3 +52,22 @@ def test_gateway_rejects_permit_without_action_binding():
         ExecutionGateway().execute(action, decision, environment)
 
     assert environment.executed == []
+
+
+def test_gateway_rejects_permit_after_same_time_environment_mutation():
+    from infra_assurance.environment.remote_node import RemoteNodeEnvironment
+
+    environment = RemoteNodeEnvironment()
+    action = ProposedAction("action-after-mutation", "bounded_traffic_reroute")
+    decision = AssuranceDecision(
+        DecisionKind.PERMIT,
+        "Previously assessed.",
+        selected_id=action.action_id,
+        issued_at_seconds=0.0,
+        valid_until_seconds=10.0,
+        issued_at_revision=0,
+    )
+    environment.execute(ProposedAction("intervening-change", "restore_backup_path"))
+
+    with pytest.raises(PermissionError, match="environment revision"):
+        ExecutionGateway().execute(action, decision, environment)
