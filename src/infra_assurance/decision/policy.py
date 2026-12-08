@@ -32,49 +32,49 @@ class TimeAwareBaselinePolicy:
             raise ValueError("remaining_time_seconds must be non-negative.")
         if now_seconds is not None and now_seconds < 0:
             raise ValueError("now_seconds must be non-negative.")
-
         valid_until = (
             None if now_seconds is None else now_seconds + remaining_time_seconds
         )
+        decision_context = {
+            "remaining_time_seconds": remaining_time_seconds,
+            "issued_at_seconds": now_seconds,
+            "valid_until_seconds": valid_until,
+            "issued_at_revision": now_revision,
+        }
 
         if assessment.status == SafetyStatus.SATISFIED and assessment.results:
             if not proposed_action_id:
                 return AssuranceDecision(
                     DecisionKind.ESCALATE,
                     "A permit must be bound to the specific proposed action.",
-                    remaining_time_seconds=remaining_time_seconds,
-                    issued_at_seconds=now_seconds,
-                    valid_until_seconds=valid_until,
-                issued_at_revision=now_revision,
+                    **decision_context,
                 )
             return AssuranceDecision(
                 DecisionKind.PERMIT,
                 "All supplied outcome intervals satisfy configured constraints.",
                 selected_id=proposed_action_id,
-                remaining_time_seconds=remaining_time_seconds,
-                issued_at_seconds=now_seconds,
-                valid_until_seconds=valid_until,
+                **decision_context,
             )
 
         if assessment.status == SafetyStatus.VIOLATED:
             if safe_alternative_id:
                 return AssuranceDecision(
                     DecisionKind.MODIFY,
-                    "Predicted constraint violation; the alternative must be independently assessed.",
-                    safe_alternative_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
+                    "Predicted violation; the alternative requires independent assessment.",
+                    selected_id=safe_alternative_id,
+                    **decision_context,
                 )
             if fallback_id:
                 return AssuranceDecision(
                     DecisionKind.FALLBACK,
-                    "Predicted constraint violation; the fallback must be independently assessed.",
-                    fallback_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
+                    "Predicted violation; the fallback requires independent assessment.",
+                    selected_id=fallback_id,
+                    **decision_context,
                 )
             return AssuranceDecision(
                 DecisionKind.ESCALATE,
                 "Predicted violation and no alternative or fallback was supplied.",
-                remaining_time_seconds=remaining_time_seconds,
-                issued_at_seconds=now_seconds,
-                valid_until_seconds=valid_until,
+                **decision_context,
             )
 
         feasible = [
@@ -89,25 +89,26 @@ class TimeAwareBaselinePolicy:
             return AssuranceDecision(
                 DecisionKind.ACQUIRE_INFORMATION,
                 "Diagnostic covers all unresolved metrics and fits the remaining simulation-time budget.",
-                selected.diagnostic_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
+                selected_id=selected.diagnostic_id,
+                **decision_context,
             )
 
         if safe_alternative_id:
             return AssuranceDecision(
                 DecisionKind.MODIFY,
                 "Uncertainty cannot be resolved in time; independently assess the alternative.",
-                safe_alternative_id, remaining_time_seconds, now_seconds, valid_until,
+                selected_id=safe_alternative_id,
+                **decision_context,
             )
         if fallback_id:
             return AssuranceDecision(
                 DecisionKind.FALLBACK,
                 "Uncertainty cannot be resolved in time; independently assess the fallback.",
-                fallback_id, remaining_time_seconds, now_seconds, valid_until,
+                selected_id=fallback_id,
+                **decision_context,
             )
         return AssuranceDecision(
             DecisionKind.ESCALATE,
             "Evidence is insufficient and no feasible diagnostic, alternative or fallback was supplied.",
-            remaining_time_seconds=remaining_time_seconds,
-            issued_at_seconds=now_seconds,
-            valid_until_seconds=valid_until,
+            **decision_context,
         )
