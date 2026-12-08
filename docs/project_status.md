@@ -28,7 +28,7 @@ Last updated: 2026-12-08.
 - The decision policy is heuristic, not value-of-information optimal.
 - The execution gateway is a reference software boundary, not a hardened security boundary.
 - The episode objective is currently a simple service-availability threshold.
-- CI/test results must be checked after the latest commits; no local test suite has been executed in this session.
+- GitHub Actions run 129 completed successfully on code commit 316c69c072f768ef0774558346d626a61e10e9db: 42 tests passed and the deterministic demo completed successfully. The test suite was run in GitHub Actions, not locally in this session.
 
 ## Not yet implemented
 
