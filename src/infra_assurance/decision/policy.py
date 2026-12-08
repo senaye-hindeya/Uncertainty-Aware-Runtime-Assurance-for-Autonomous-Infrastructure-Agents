@@ -26,6 +26,7 @@ class TimeAwareBaselinePolicy:
         safe_alternative_id: str | None = None,
         fallback_id: str | None = None,
         now_seconds: float | None = None,
+        now_revision: int | None = None,
     ) -> AssuranceDecision:
         if remaining_time_seconds < 0:
             raise ValueError("remaining_time_seconds must be non-negative.")
@@ -44,6 +45,7 @@ class TimeAwareBaselinePolicy:
                     remaining_time_seconds=remaining_time_seconds,
                     issued_at_seconds=now_seconds,
                     valid_until_seconds=valid_until,
+                issued_at_revision=now_revision,
                 )
             return AssuranceDecision(
                 DecisionKind.PERMIT,
@@ -59,13 +61,13 @@ class TimeAwareBaselinePolicy:
                 return AssuranceDecision(
                     DecisionKind.MODIFY,
                     "Predicted constraint violation; the alternative must be independently assessed.",
-                    safe_alternative_id, remaining_time_seconds, now_seconds, valid_until,
+                    safe_alternative_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
                 )
             if fallback_id:
                 return AssuranceDecision(
                     DecisionKind.FALLBACK,
                     "Predicted constraint violation; the fallback must be independently assessed.",
-                    fallback_id, remaining_time_seconds, now_seconds, valid_until,
+                    fallback_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
                 )
             return AssuranceDecision(
                 DecisionKind.ESCALATE,
@@ -87,7 +89,7 @@ class TimeAwareBaselinePolicy:
             return AssuranceDecision(
                 DecisionKind.ACQUIRE_INFORMATION,
                 "Diagnostic covers all unresolved metrics and fits the remaining simulation-time budget.",
-                selected.diagnostic_id, remaining_time_seconds, now_seconds, valid_until,
+                selected.diagnostic_id, remaining_time_seconds, now_seconds, valid_until, now_revision,
             )
 
         if safe_alternative_id:
