@@ -45,4 +45,4 @@ Diagnostics are only exposed to the agent as returned telemetry observations. Th
 
 ## Limitations
 
-The telemetry source values and action effects are intentionally simplistic. The model is deterministic and does not yet represent stochastic noise, packet-level behavior, calibrated network dynamics, or a validated service-level model. The episode runner is a research harness, not a live-network controller or safety-certified system.
+The nominal simulator emits exact synthetic point observations; the conflict variant emits a deliberately inconsistent second route reading. The telemetry source values and action effects are intentionally simplistic. The model is deterministic and does not yet represent stochastic noise, packet-level behavior, calibrated network dynamics, or a validated service-level model. The episode runner is a research harness, not a live-network controller or safety-certified system.
