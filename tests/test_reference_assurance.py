@@ -104,7 +104,7 @@ def test_policy_does_not_select_diagnostic_without_known_unresolved_metrics():
         assessment,
         unresolved_metrics=set(),
         diagnostics=[DiagnosticOption("probe", frozenset({"availability"}), 0.1)],
-        remaining_time_ms=2000,
+        remaining_time_seconds=2.0,
     )
     assert decision.kind == DecisionKind.ESCALATE
 
