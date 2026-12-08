@@ -48,6 +48,10 @@ class RemoteNodeEnvironment:
         return self.step_index * self.step_duration_seconds
 
     @property
+    def simulation_datetime(self) -> datetime:
+        return _step_time(self.simulation_time_seconds)
+
+    @property
     def diagnostic_latency_seconds(self) -> float:
         return self.diagnostic_latency_steps * self.step_duration_seconds
 
