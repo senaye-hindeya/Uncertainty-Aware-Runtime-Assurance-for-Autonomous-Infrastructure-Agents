@@ -1,8 +1,4 @@
-"""Load and validate controlled remote-node scenario configurations.
-
-The loader deliberately supports only the local RemoteNodeEnvironment class.
-It does not import an arbitrary class named in a JSON manifest.
-"""
+"""Load and validate controlled remote-node scenario configurations."""
 from __future__ import annotations
 
 import json
@@ -14,14 +10,14 @@ from infra_assurance.environment.remote_node import RemoteNodeEnvironment
 
 
 SUPPORTED_PARAMETERS = frozenset({
-    "telemetry_delay_steps",
-    "conflict",
-    "diagnostic_latency_steps",
+    "telemetry_delay_steps", "conflict", "diagnostic_latency_steps",
+    "step_duration_seconds",
 })
 DEFAULT_PARAMETERS: dict[str, Any] = {
     "telemetry_delay_steps": 0,
     "conflict": False,
     "diagnostic_latency_steps": 1,
+    "step_duration_seconds": 1.0,
 }
 
 
@@ -43,7 +39,6 @@ class ScenarioManifest:
 
 
 def load_scenario_manifest(path: str | Path) -> ScenarioManifest:
-    """Read a JSON manifest and validate its supported structure and semantics."""
     manifest_path = Path(path)
     try:
         raw = json.loads(manifest_path.read_text(encoding="utf-8"))
@@ -54,7 +49,6 @@ def load_scenario_manifest(path: str | Path) -> ScenarioManifest:
 
     if not isinstance(raw, dict):
         raise ValueError("Scenario manifest root must be a JSON object.")
-
     required = {"schema_version", "scenario_id", "environment", "purpose",
                 "time_unit", "baseline", "variants"}
     missing = required - raw.keys()
@@ -66,8 +60,8 @@ def load_scenario_manifest(path: str | Path) -> ScenarioManifest:
         "infra_assurance.environment.remote_node.RemoteNodeEnvironment"
     ):
         raise ValueError("Manifest environment is not a supported environment.")
-    if raw["time_unit"] != "simulation_steps":
-        raise ValueError("Only 'simulation_steps' is currently supported.")
+    if raw["time_unit"] != "simulation_seconds":
+        raise ValueError("Only 'simulation_seconds' is supported.")
 
     baseline = _validate_parameters(raw["baseline"], "baseline")
     variants_raw = raw["variants"]
@@ -91,10 +85,8 @@ def load_scenario_manifest(path: str | Path) -> ScenarioManifest:
         hypothesis = item["hypothesis"]
         if not isinstance(hypothesis, str) or not hypothesis.strip():
             raise ValueError(f"Variant {variant_id!r} needs a non-empty hypothesis.")
-
-        parameters = _validate_parameters(
-            item["environment_parameters"], f"variant {variant_id!r}"
-        )
+        parameters = _validate_parameters(item["environment_parameters"],
+                                          f"variant {variant_id!r}")
         actual_changes = tuple(sorted(
             key for key in SUPPORTED_PARAMETERS if parameters[key] != baseline[key]
         ))
@@ -114,29 +106,21 @@ def load_scenario_manifest(path: str | Path) -> ScenarioManifest:
                 f"found {list(actual_changes)}."
             )
         variants.append(ScenarioVariant(
-            variant_id=variant_id,
-            hypothesis=hypothesis,
-            environment_parameters=parameters,
-            changed_factors=actual_changes,
+            variant_id, hypothesis, parameters, actual_changes
         ))
 
     return ScenarioManifest(
-        schema_version=raw["schema_version"],
-        scenario_id=_required_text(raw["scenario_id"], "scenario_id"),
-        purpose=_required_text(raw["purpose"], "purpose"),
-        baseline=baseline,
-        variants=tuple(variants),
+        raw["schema_version"], _required_text(raw["scenario_id"], "scenario_id"),
+        _required_text(raw["purpose"], "purpose"), baseline, tuple(variants),
     )
 
 
 def create_environment(
     manifest: ScenarioManifest, variant_id: str | None = None
 ) -> RemoteNodeEnvironment:
-    """Instantiate the baseline environment or one named controlled variant."""
     parameters = manifest.baseline
     if variant_id is not None:
-        matches = [variant for variant in manifest.variants
-                   if variant.variant_id == variant_id]
+        matches = [v for v in manifest.variants if v.variant_id == variant_id]
         if not matches:
             raise KeyError(f"Unknown scenario variant: {variant_id}")
         parameters = matches[0].environment_parameters
@@ -158,17 +142,18 @@ def _validate_parameters(value: Any, context: str) -> dict[str, Any]:
         raise ValueError(
             f"{context} parameters: unknown={sorted(unknown)}, missing={sorted(missing)}"
         )
-    delay = value["telemetry_delay_steps"]
-    latency = value["diagnostic_latency_steps"]
-    conflict = value["conflict"]
+    delay, latency = value["telemetry_delay_steps"], value["diagnostic_latency_steps"]
+    conflict, step_seconds = value["conflict"], value["step_duration_seconds"]
     if type(delay) is not int or delay < 0:
         raise ValueError(f"{context}: telemetry_delay_steps must be a non-negative integer.")
     if type(latency) is not int or latency < 0:
         raise ValueError(f"{context}: diagnostic_latency_steps must be a non-negative integer.")
     if type(conflict) is not bool:
         raise ValueError(f"{context}: conflict must be a boolean.")
+    if isinstance(step_seconds, bool) or not isinstance(step_seconds, (int, float)) or step_seconds <= 0:
+        raise ValueError(f"{context}: step_duration_seconds must be positive.")
     return {
-        "telemetry_delay_steps": delay,
-        "conflict": conflict,
+        "telemetry_delay_steps": delay, "conflict": conflict,
         "diagnostic_latency_steps": latency,
+        "step_duration_seconds": float(step_seconds),
     }
