@@ -26,5 +26,8 @@ class ExecutionGateway:
             raise PermissionError("Permit is stale or has no simulation-time issue timestamp.")
         if decision.valid_until_seconds is None or now > decision.valid_until_seconds:
             raise PermissionError("Permit has expired or has no valid-until timestamp.")
+        revision = getattr(environment, "state_revision", None)
+        if revision is None or decision.issued_at_revision != revision:
+            raise PermissionError("Permit is stale or has no matching environment revision.")
 
         environment.execute(action)
