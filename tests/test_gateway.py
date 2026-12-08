@@ -8,6 +8,7 @@ class RecordingEnvironment:
     def __init__(self):
         self.executed = []
         self.simulation_time_seconds = 0.0
+        self.state_revision = 0
 
     def execute(self, action):
         self.executed.append(action)
@@ -18,7 +19,7 @@ def test_gateway_executes_action_bound_to_permit():
     decision = AssuranceDecision(
         DecisionKind.PERMIT,
         "Assessment satisfied.",
-        selected_id="action-1", issued_at_seconds=0.0, valid_until_seconds=10.0,
+        selected_id="action-1", issued_at_seconds=0.0, valid_until_seconds=10.0, issued_at_revision=0,
     )
     environment = RecordingEnvironment()
 
