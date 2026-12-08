@@ -61,6 +61,10 @@ class AssuranceOrchestrator:
         safe_alternative_id: str | None = None,
         fallback_id: str | None = None,
     ) -> AssuranceRun:
+        if environment is not None and as_of != environment.simulation_datetime:
+            raise ValueError(
+                "as_of must match the environment current simulation timestamp."
+            )
         estimate = self.estimator.estimate(
             observations, as_of=as_of, expected_metrics=expected_metrics
         )
