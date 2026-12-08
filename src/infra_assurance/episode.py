@@ -41,8 +41,12 @@ class EpisodeTrace:
 
     def compute_metrics(self) -> dict[str, object]:
         diagnostic_steps = [
-            step for step in self.steps if step.event.startswith("diagnostic_")
+            step for step in self.steps
+            if step.event.startswith("diagnostic_")
         ]
+        snapshots = [step.evaluator_state for step in self.steps]
+        snapshots.append(self.evaluator_outcome)
+        active_paths = [int(state["active_upstream_paths"]) for state in snapshots]
         return {
             "restoration_success": self.status == EpisodeStatus.OBJECTIVE_ACHIEVED,
             "time_to_restoration_seconds": (
@@ -50,25 +54,26 @@ class EpisodeTrace:
                 if self.status == EpisodeStatus.OBJECTIVE_ACHIEVED else None
             ),
             "executed_actions": sum(step.assurance.executed for step in self.steps),
-            "escalations": sum(
-                step.assurance.decision.kind == DecisionKind.ESCALATE
+            "blocked_proposals": sum(
+                step.assurance.decision.kind in {
+                    DecisionKind.MODIFY, DecisionKind.FALLBACK, DecisionKind.ESCALATE
+                }
                 for step in self.steps
             ),
-            "blocked_proposals": sum(
+            "escalations": sum(
                 step.assurance.decision.kind == DecisionKind.ESCALATE
                 for step in self.steps
             ),
             "diagnostics_requested": len(diagnostic_steps),
             "diagnostic_overhead_seconds": sum(
                 max(0.0, step.simulation_time_seconds -
-                    (step.assurance.decision.issued_at_seconds or step.simulation_time_seconds))
+                    (step.assurance.decision.issued_at_seconds
+                     if step.assurance.decision.issued_at_seconds is not None
+                     else step.simulation_time_seconds))
                 for step in diagnostic_steps
             ),
-            "minimum_active_upstream_paths": min(
-                (int(state["active_upstream_paths"]) for state in
-                 [step.evaluator_state for step in self.steps]),
-                default=int(self.evaluator_outcome["active_upstream_paths"]),
-            ),
+            "minimum_active_upstream_paths": min(active_paths),
+            "connectivity_invariant_violations": sum(value < 1 for value in active_paths),
         }
 
     def to_dict(self) -> dict[str, object]:
