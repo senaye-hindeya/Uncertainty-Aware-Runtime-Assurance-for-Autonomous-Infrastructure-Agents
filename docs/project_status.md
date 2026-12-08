@@ -14,7 +14,9 @@ Last updated: 2026-12-08.
 - Fresh, action-bound execution permits. The gateway rejects missing timestamps, stale/expired permits, action-ID mismatches and permits issued against an earlier environment-state revision.
 - Atomic assurance orchestration.
 - Episode runner connecting agent proposals, evidence collection, estimation, prediction, safety assessment, diagnostic dispatch/reassessment, independently assessed alternatives/fallbacks, gateway execution and termination.
-- Episode traces containing agent-visible evidence and assurance decisions, with evaluator-only final environment state stored separately.
+- Episode traces containing per-step agent-visible evidence and assurance decisions, with evaluator-only per-step/final environment state stored in a separate channel.
+- Episode metrics for restoration success/time, executed and blocked actions, escalations, diagnostic requests/overhead, minimum active paths and connectivity-invariant violations.
+- Configuration-driven episode example supporting the baseline or a named scenario variant, with optional JSON result export.
 - Scenario manifest validation and a runnable episode example.
 - Tests updated and added for the new contracts.
 
@@ -28,7 +30,7 @@ Last updated: 2026-12-08.
 - The decision policy is heuristic, not value-of-information optimal.
 - The execution gateway is a reference software boundary, not a hardened security boundary.
 - The episode objective is currently a simple service-availability threshold.
-- GitHub Actions run 129 completed successfully on code commit 316c69c072f768ef0774558346d626a61e10e9db: 42 tests passed and the deterministic demo completed successfully. The test suite was run in GitHub Actions, not locally in this session.
+- GitHub Actions run 140 completed successfully on code commit b1b6ec0d6e02fea1ee80c5aacc5df86633b9159f: 42 tests passed, the primitive demo passed, and the end-to-end episode example completed successfully. The suite was run in GitHub Actions, not locally in this session.
 
 ## Not yet implemented
 
