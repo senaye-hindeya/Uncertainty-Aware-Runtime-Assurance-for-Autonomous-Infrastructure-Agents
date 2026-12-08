@@ -67,9 +67,9 @@ class AssuranceOrchestrator:
         prediction = self.predictor.predict(action, estimate)
         assessment = self.safety_filter.assess(prediction, constraints)
         now_seconds = (
-            None if environment is None
-            else environment.simulation_time_seconds
+            None if environment is None else environment.simulation_time_seconds
         )
+        now_revision = None if environment is None else environment.state_revision
         decision = self.policy.decide(
             assessment,
             unresolved_metrics=unresolved_metrics,
@@ -79,6 +79,7 @@ class AssuranceOrchestrator:
             safe_alternative_id=safe_alternative_id,
             fallback_id=fallback_id,
             now_seconds=now_seconds,
+            now_revision=now_revision,
         )
 
         executed = False
