@@ -119,14 +119,18 @@ class DecisionKind(str, Enum):
 
 @dataclass(frozen=True)
 class DiagnosticOption:
+    """Read-only information request with latency expressed in simulation seconds."""
+
     diagnostic_id: str
     covers_metrics: frozenset[str]
-    expected_latency_ms: int
+    expected_latency_seconds: float
     available: bool = True
 
     def __post_init__(self) -> None:
-        if self.expected_latency_ms < 0:
+        if self.expected_latency_seconds < 0:
             raise ValueError("Diagnostic latency must be non-negative.")
+        if not self.diagnostic_id:
+            raise ValueError("Diagnostic ID must be non-empty.")
 
 
 @dataclass(frozen=True)
@@ -134,4 +138,6 @@ class AssuranceDecision:
     kind: DecisionKind
     reason: str
     selected_id: str | None = None
-    remaining_time_ms: int | None = None
+    remaining_time_seconds: float | None = None
+    issued_at_seconds: float | None = None
+    valid_until_seconds: float | None = None
