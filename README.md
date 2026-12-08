@@ -892,4 +892,4 @@ The execution gateway now rejects permits that are not bound to the action ID, l
 
 The environment remains deterministic and synthetic. Diagnostics do not yet model stochastic failures or partial responses. The episode objective is currently a service-availability threshold. The gateway is a reference software boundary, not a security-hardened control plane. No formal or probabilistic safety guarantee is established.
 
-The new and updated tests have been committed, but the latest branch commits have not yet produced a visible GitHub Actions workflow run, and the test suite has not been executed locally in this session. Do not interpret committed tests as passed tests.
+GitHub Actions run 129 completed successfully on code commit 316c69c072f768ef0774558346d626a61e10e9db: **42 tests passed**, and the deterministic demo completed successfully. The test suite was executed by GitHub Actions rather than locally in this session. This validates the committed baseline behavior under the repository's current test suite; it does not establish real-network reliability or a safety guarantee.
