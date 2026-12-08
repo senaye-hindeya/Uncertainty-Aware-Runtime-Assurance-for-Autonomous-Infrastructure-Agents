@@ -27,9 +27,9 @@ def main() -> None:
         diagnostics=[DiagnosticOption(
             "fresh_route_and_service_probe",
             frozenset({"active_upstream_paths_after", "service_availability_pct_after"}),
-            1800,
+            1.8,
         )],
-        remaining_time_ms=5000,
+        remaining_time_seconds=5.0,
         fallback_id="preserve_current_configuration",
     )
     print("Initial assessment:", assessment.status.value)
@@ -42,7 +42,7 @@ def main() -> None:
     }, predictor_id="illustrative-demo-after-diagnostic")
     updated_assessment = safety_filter.assess(updated, constraints)
     updated_decision = policy.decide(
-        updated_assessment, unresolved_metrics=set(), diagnostics=[], remaining_time_ms=2500
+        updated_assessment, unresolved_metrics=set(), diagnostics=[], remaining_time_seconds=2.5
     )
     print("Updated assessment:", updated_assessment.status.value)
     print("Updated decision:", updated_decision.kind.value)
